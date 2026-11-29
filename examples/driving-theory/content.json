@@ -1,0 +1,73 @@
+{
+  "materials": [
+    {
+      "id": "dare-precedenza",
+      "body": {
+        "text": "Il triangolo con il vertice verso il basso significa **dare precedenza**: chi lo incontra lascia passare i veicoli che circolano sulla strada in cui si immette o che attraversa."
+      },
+      "attachments": [
+        {
+          "asset": "assets/precedenza.png",
+          "alt": "Segnale triangolare bianco con bordo rosso e vertice rivolto verso il basso."
+        }
+      ],
+      "tags": ["segnali"]
+    }
+  ],
+  "activities": [
+    {
+      "id": "obbligo-precedenza",
+      "type": "choice",
+      "prompt": { "text": "Il segnale raffigurato obbliga a dare la precedenza." },
+      "attachments": [
+        {
+          "asset": "assets/precedenza.png",
+          "alt": "Segnale triangolare bianco con bordo rosso e vertice rivolto verso il basso."
+        }
+      ],
+      "options": [
+        { "id": "vero", "label": { "text": "Vero" } },
+        { "id": "falso", "label": { "text": "Falso" } }
+      ],
+      "answer": "vero",
+      "explanation": { "text": "È il segnale di **dare precedenza**." },
+      "materials": ["dare-precedenza"],
+      "tags": ["segnali"]
+    },
+    {
+      "id": "divieto-sorpasso",
+      "type": "choice",
+      "prompt": { "text": "Il segnale raffigurato vieta il sorpasso." },
+      "attachments": [
+        {
+          "asset": "assets/precedenza.png",
+          "alt": "Segnale triangolare bianco con bordo rosso e vertice rivolto verso il basso."
+        }
+      ],
+      "options": [
+        { "id": "falso", "label": { "text": "Falso" } },
+        { "id": "vero", "label": { "text": "Vero" } }
+      ],
+      "answer": "falso",
+      "explanation": { "text": "Il segnale riguarda la precedenza, non il sorpasso." },
+      "materials": ["dare-precedenza"],
+      "tags": ["segnali"]
+    },
+    {
+      "id": "precedenza-fermarsi",
+      "type": "choice",
+      "prompt": {
+        "text": "Davanti al segnale di dare precedenza bisogna fermarsi sempre, anche se la strada è libera."
+      },
+      "options": [
+        { "id": "vero", "label": { "text": "Vero" } },
+        { "id": "falso", "label": { "text": "Falso" } }
+      ],
+      "answer": "falso",
+      "explanation": {
+        "text": "Occorre fermarsi quando serve per lasciare passare gli altri veicoli. L'arresto sempre obbligatorio è prescritto dal segnale di *stop*."
+      },
+      "tags": ["precedenza"]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+---
+import { CONTRIBUTING_URL, REPO } from "../../lib/site";
+import { Mark } from "../mark";
+---
+
+<section class="section" aria-labelledby="contribute-title">
+  <div class="box">
+    <div class="text">
+      <h2 id="contribute-title">Help shape the format.</h2>
+      <p>
+        Braivo is being developed in public. The specification is an unpublished draft that may
+        change in incompatible ways. Feedback and contributions are welcome.
+      </p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href={REPO}>Contribute on GitHub</a>
+      <a class="btn btn-secondary" href={CONTRIBUTING_URL}>Read the contributing guide</a>
+    </div>
+    <p class="independent">
+      <Mark size={20} />
+      <span>Open to implement. Independent of any platform.</span>
+    </p>
+  </div>
+</section>
+
+<style>
+  .box {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 20px 24px;
+    padding: 48px 56px;
+    border: 1px solid var(--color-fd-border);
+    border-radius: 12px;
+    background: var(--color-fd-card);
+  }
+  .text {
+    grid-column: 1 / 8;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  h2 {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .text p {
+    max-width: 32em;
+    color: var(--color-fd-muted-foreground);
+    font-size: 17px;
+  }
+  .actions {
+    grid-column: 9 / 13;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .independent {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-fd-border);
+    font-weight: 500;
+  }
+
+  @container (max-width: 1060px) {
+    .box {
+      padding: 40px;
+    }
+    .text,
+    .actions {
+      grid-column: 1 / -1;
+    }
+    .actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+  }
+  @container (max-width: 760px) {
+    .box {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 28px 20px;
+      border-radius: 10px;
+    }
+    h2 {
+      font-size: 30px;
+    }
+    .actions {
+      flex-direction: column;
+    }
+    .actions .btn {
+      min-height: 48px;
+    }
+  }
+</style>

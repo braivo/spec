@@ -1,0 +1,16 @@
+{
+  "formatVersion": "0.1",
+  "id": "6f1c2a9e-4b7d-4c3a-8e15-9a2b0c4d5e6f",
+  "title": "Conformance",
+  "language": "en",
+  "assets": {
+    "assets/largest.png": "image/png",
+    "assets/square.png": "image/png",
+    "assets/tall.jpg": "image/jpeg",
+    "assets/segments.jpg": "image/jpeg",
+    "assets/id3v22.mp3": "audio/mpeg",
+    "assets/id3v23.mp3": "audio/mpeg",
+    "assets/id3v24-footer.mp3": "audio/mpeg",
+    "assets/shortest.mp3": "audio/mpeg"
+  }
+}

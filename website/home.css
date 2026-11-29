@@ -1,0 +1,233 @@
+/*
+ * What the homepage's sections share; each component styles the rest. Layout
+ * follows the width of `.bv-page`, in steps at 1180, 1060, 900, 760, and 360px.
+ */
+.bv-page {
+  container-type: inline-size;
+  line-height: 1.6;
+}
+.bv-page > * {
+  --section-space: 104px;
+  --head-space: 40px;
+  --gutter: 40px;
+}
+/* The rail: 1200px with its gutters, as wide as the header. */
+.rail {
+  width: 100%;
+  max-width: 75rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-top: var(--section-space);
+}
+.section-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 12px 24px;
+  align-items: end;
+}
+.section-head h2 {
+  grid-column: 1 / 7;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.section-head p {
+  grid-column: 8 / 13;
+  max-width: 30em;
+  font-size: 17px;
+  color: var(--color-fd-muted-foreground);
+  text-wrap: pretty;
+}
+/* Three columns between thin rules. */
+.trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: var(--head-space);
+  border-top: 1px solid var(--color-fd-border);
+}
+.trio > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 28px 32px 0;
+  border-left: 1px solid var(--color-fd-border);
+}
+.trio > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.trio h3 {
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+.trio p {
+  max-width: 30em;
+  color: var(--color-fd-muted-foreground);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+.btn-primary {
+  background: var(--color-fd-primary);
+  border-color: var(--color-fd-primary);
+  color: var(--color-fd-primary-foreground);
+}
+.btn-primary:hover {
+  filter: brightness(1.07);
+}
+.btn-secondary {
+  background: var(--color-fd-card);
+  border-color: var(--color-bv-wire);
+}
+.btn-secondary:hover {
+  background: var(--color-fd-muted);
+}
+.link {
+  color: var(--color-fd-primary);
+  font-weight: 500;
+  text-decoration: underline 1px var(--color-bv-primary-line);
+  text-underline-offset: 4px;
+}
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.skip-link:focus-visible,
+.bv-home :focus-visible,
+.bv-footer :focus-visible {
+  outline: 2px solid var(--color-fd-ring);
+  outline-offset: 2px;
+}
+
+/* Fumadocs' header, restyled: solid, on the page's rail. Its controls and breakpoints stay. */
+.bv-home #content {
+  scroll-margin-top: 60px;
+}
+.bv-home #nd-nav {
+  --header-gutter: 40px;
+  height: 60px;
+}
+.bv-home #nd-nav > div {
+  background: var(--color-fd-background);
+  backdrop-filter: none;
+}
+.bv-home #nd-nav nav {
+  height: 60px;
+  padding-inline: var(--header-gutter);
+}
+.bv-home #nd-nav [data-search-full] {
+  border-color: var(--color-bv-line-strong);
+  border-radius: 8px;
+  background: var(--color-fd-card);
+}
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 50;
+  padding: 10px 16px;
+  border: 1px solid var(--color-bv-wire);
+  border-radius: 8px;
+  background: var(--color-fd-card);
+  font-weight: 500;
+}
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Below Fumadocs' `lg`, where the header turns compact: touch-sized controls. */
+@media (max-width: 1023px) {
+  .bv-home #nd-nav :is(a, button) {
+    min-height: 44px;
+  }
+  .bv-home #nd-nav :is(button, a[aria-label]) {
+    min-width: 44px;
+    justify-content: center;
+  }
+}
+/* The header sits outside `.bv-page`, so viewport queries mirror its gutters. */
+@media (max-width: 1060px) {
+  .bv-home #nd-nav {
+    --header-gutter: 32px;
+  }
+}
+@media (max-width: 760px) {
+  .bv-home #nd-nav {
+    --header-gutter: 20px;
+  }
+}
+@media (max-width: 360px) {
+  .bv-home #nd-nav {
+    --header-gutter: 16px;
+  }
+}
+
+@container (max-width: 1060px) {
+  .bv-page > * {
+    --section-space: 88px;
+    --gutter: 32px;
+  }
+  .section-head h2,
+  .section-head p {
+    grid-column: 1 / -1;
+  }
+}
+@container (max-width: 900px) {
+  .trio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .trio > div {
+    padding: 20px 0;
+    border-left: 0;
+    border-top: 1px solid var(--color-fd-border);
+  }
+  .trio > div:first-child {
+    border-top: 0;
+  }
+}
+@container (max-width: 760px) {
+  .bv-page > * {
+    --section-space: 60px;
+    --head-space: 24px;
+    --gutter: 20px;
+  }
+  .section-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .section-head h2 {
+    font-size: 30px;
+  }
+  .section-head p {
+    font-size: 16px;
+  }
+}
+@container (max-width: 360px) {
+  .bv-page > * {
+    --gutter: 16px;
+  }
+}

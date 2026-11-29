@@ -1,0 +1,79 @@
+{
+  "materials": [
+    {
+      "id": "a",
+      "body": {
+        "text": "A material."
+      }
+    },
+    {
+      "id": "A",
+      "body": {
+        "text": "A material."
+      }
+    },
+    {
+      "id": "0_-",
+      "body": {
+        "text": "A material."
+      }
+    },
+    {
+      "id": "constructor",
+      "body": {
+        "text": "A material."
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "b",
+      "type": "choice",
+      "prompt": {
+        "text": "Pick a."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "text": "a"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "text": "b"
+          }
+        }
+      ],
+      "answer": "a",
+      "materials": [
+        "a",
+        "A",
+        "constructor"
+      ]
+    },
+    {
+      "id": "c",
+      "type": "choice",
+      "prompt": {
+        "text": "Pick a."
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "text": "a"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "text": "b"
+          }
+        }
+      ],
+      "answer": "a"
+    }
+  ]
+}

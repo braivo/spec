@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://braivo.org/sitemap-index.xml

@@ -1,0 +1,85 @@
+{
+  "materials": [
+    {
+      "id": "mela",
+      "body": {
+        "text": "**la mela** (feminine noun, plural *le mele*): apple\n\n*Mangio una mela ogni giorno.*  \nI eat an apple every day."
+      },
+      "attachments": [
+        { "asset": "assets/apple.png", "alt": "A red apple with a brown stem and a green leaf." }
+      ],
+      "tags": ["food", "nouns"]
+    },
+    {
+      "id": "perche",
+      "body": {
+        "text": "**perché**: why; because\n\n*Perché studi l'italiano?*  \nWhy do you study Italian?"
+      },
+      "tags": ["questions"]
+    },
+    {
+      "id": "al-bar",
+      "body": {
+        "text": "— Buongiorno! Un caffè, per favore.  \n— Subito. Ecco a lei.",
+        "language": "it"
+      },
+      "tags": ["dialogues"]
+    }
+  ],
+  "activities": [
+    {
+      "id": "say-apple",
+      "type": "text",
+      "prompt": { "text": "How do you say \"the apple\" in Italian? Include the article." },
+      "answerLanguage": "it",
+      "answers": ["la mela"],
+      "materials": ["mela"],
+      "tags": ["food"]
+    },
+    {
+      "id": "say-why",
+      "type": "text",
+      "prompt": { "text": "Which single Italian word means \"why\"? Write it in lowercase." },
+      "answerLanguage": "it",
+      "answers": ["perché"],
+      "explanation": { "text": "*Perché* ends in an acute accent. It also means \"because\"." },
+      "materials": ["perche"],
+      "tags": ["questions"]
+    },
+    {
+      "id": "say-hello",
+      "type": "text",
+      "prompt": { "text": "Greet a shop assistant in the morning. Write one word in lowercase." },
+      "answerLanguage": "it",
+      "answers": ["buongiorno", "salve"],
+      "materials": ["al-bar"],
+      "tags": ["greetings"]
+    },
+    {
+      "id": "article-mela",
+      "type": "choice",
+      "prompt": { "text": "Which article goes before *mela*?" },
+      "options": [
+        { "id": "il", "label": { "text": "il", "language": "it" } },
+        { "id": "la", "label": { "text": "la", "language": "it" } },
+        { "id": "lo", "label": { "text": "lo", "language": "it" } }
+      ],
+      "answer": "la",
+      "explanation": { "text": "*Mela* is feminine, so it takes *la*." },
+      "materials": ["mela"],
+      "tags": ["nouns"]
+    },
+    {
+      "id": "waiter-reply",
+      "type": "choice",
+      "prompt": { "text": "Che cosa chiede il cliente?", "language": "it" },
+      "options": [
+        { "id": "coffee", "label": { "text": "Un caffè", "language": "it" } },
+        { "id": "apple", "label": { "text": "Una mela", "language": "it" } }
+      ],
+      "answer": "coffee",
+      "materials": ["al-bar"],
+      "tags": ["dialogues"]
+    }
+  ]
+}

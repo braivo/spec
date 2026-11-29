@@ -1,0 +1,11 @@
+{
+  "materials": [
+    {
+      "id": "m",
+      "body": {
+        "text": "![alt][a]\n\n[a]: https://example.org/a.png"
+      }
+    }
+  ],
+  "activities": []
+}

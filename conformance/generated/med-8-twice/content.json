@@ -1,0 +1,21 @@
+{
+  "materials": [
+    {
+      "id": "m",
+      "body": {
+        "text": "A material."
+      },
+      "attachments": [
+        {
+          "asset": "assets/a.png",
+          "alt": "A black pixel."
+        },
+        {
+          "asset": "assets/a.png",
+          "alt": "A black pixel."
+        }
+      ]
+    }
+  ],
+  "activities": []
+}

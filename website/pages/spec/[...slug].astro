@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+import { render } from "astro:content";
+
+import { Docs } from "../../components/docs";
+import Layout from "../../layouts/Layout.astro";
+import { routeSlug } from "../../lib/links";
+import { source } from "../../lib/source";
+
+export const getStaticPaths = (() =>
+  source.getPages().map((page) => ({
+    params: { slug: routeSlug(page.slugs) },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props;
+const { Content, headings } = await render(page.data.entry);
+const toc = headings
+  .filter(({ depth }) => depth > 1)
+  .map(({ depth, slug, text }) => ({ depth, title: text, url: `#${slug}` }));
+const tree = await source.serializePageTree(source.getPageTree());
+---
+
+<Layout title={page.data.title} description={page.data.description} path={page.url}>
+  {/* `page.url`, not `Astro.url`, which names the emitted `.html` file. */}
+  <Docs
+    client:load
+    pathname={page.url}
+    params={Astro.params}
+    tree={tree}
+    title={page.data.title}
+    description={page.data.description}
+    toc={toc}
+  >
+    <Content />
+  </Docs>
+</Layout>

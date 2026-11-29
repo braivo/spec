@@ -1,0 +1,12 @@
+{
+  "materials": [
+    {
+      "id": "m",
+      "body": {
+        "text": "A.",
+        "format": "markdown"
+      }
+    }
+  ],
+  "activities": []
+}

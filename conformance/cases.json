@@ -1,0 +1,2558 @@
+{
+  "formatVersion": "0.1",
+  "cases": [
+    {
+      "path": "packages/act-1-case",
+      "verdict": "invalid",
+      "requirements": ["ACT-1"],
+      "about": "A known type in another case."
+    },
+    {
+      "path": "packages/act-1-prototype-name",
+      "verdict": "invalid",
+      "requirements": ["ACT-1"],
+      "about": "A type named like a property of every JavaScript object."
+    },
+    {
+      "path": "packages/act-1-unknown-type",
+      "verdict": "invalid",
+      "requirements": ["ACT-1"],
+      "about": "An unknown type, whose other members are not judged."
+    },
+    {
+      "path": "packages/act-10-json-number",
+      "verdict": "invalid",
+      "requirements": ["ACT-10"],
+      "about": "A bound that is a JSON number."
+    },
+    {
+      "path": "packages/act-10-no-answer",
+      "verdict": "invalid",
+      "requirements": ["ACT-10"],
+      "about": "A number activity without an answer."
+    },
+    {
+      "path": "packages/act-10-no-max",
+      "verdict": "invalid",
+      "requirements": ["ACT-10"],
+      "about": "No max."
+    },
+    {
+      "path": "packages/act-10-string",
+      "verdict": "invalid",
+      "requirements": ["ACT-10"],
+      "about": "An answer that is a string."
+    },
+    {
+      "path": "packages/act-11-comma",
+      "verdict": "invalid",
+      "requirements": ["ACT-11"],
+      "about": "A decimal comma."
+    },
+    {
+      "path": "packages/act-11-exponent",
+      "verdict": "invalid",
+      "requirements": ["ACT-11"],
+      "about": "An exponent."
+    },
+    {
+      "path": "packages/act-11-leading-point",
+      "verdict": "invalid",
+      "requirements": ["ACT-11"],
+      "about": "No integer part."
+    },
+    {
+      "path": "packages/act-11-leading-zero",
+      "verdict": "invalid",
+      "requirements": ["ACT-11"],
+      "about": "A leading zero."
+    },
+    {
+      "path": "packages/act-11-non-ascii-digit",
+      "verdict": "invalid",
+      "requirements": ["ACT-11"],
+      "about": "A non-ASCII digit."
+    },
+    {
+      "path": "packages/act-11-plus",
+      "verdict": "invalid",
+      "requirements": ["ACT-11"],
+      "about": "A plus sign."
+    },
+    {
+      "path": "packages/act-11-space",
+      "verdict": "invalid",
+      "requirements": ["ACT-11"],
+      "about": "A space."
+    },
+    {
+      "path": "packages/act-11-too-long",
+      "verdict": "invalid",
+      "requirements": ["ACT-11"],
+      "about": "41 characters."
+    },
+    {
+      "path": "packages/act-11-trailing-newline",
+      "verdict": "invalid",
+      "requirements": ["ACT-11"],
+      "about": "A line feed at the end."
+    },
+    {
+      "path": "packages/act-11-trailing-point",
+      "verdict": "invalid",
+      "requirements": ["ACT-11"],
+      "about": "A point without digits."
+    },
+    {
+      "path": "packages/act-12-beyond-binary64",
+      "verdict": "invalid",
+      "requirements": ["ACT-12"],
+      "about": "Bounds that binary floating point cannot tell apart."
+    },
+    {
+      "path": "packages/act-12-negative",
+      "verdict": "invalid",
+      "requirements": ["ACT-12"],
+      "about": "min greater than max, both negative."
+    },
+    {
+      "path": "packages/act-12-reversed",
+      "verdict": "invalid",
+      "requirements": ["ACT-12"],
+      "about": "min greater than max."
+    },
+    {
+      "path": "packages/act-3-no-id",
+      "verdict": "invalid",
+      "requirements": ["ACT-3"],
+      "about": "An option without an identifier."
+    },
+    {
+      "path": "packages/act-3-no-label",
+      "verdict": "invalid",
+      "requirements": ["ACT-3"],
+      "about": "An option without a label."
+    },
+    {
+      "path": "packages/act-3-no-options",
+      "verdict": "invalid",
+      "requirements": ["ACT-3"],
+      "about": "No options."
+    },
+    {
+      "path": "packages/act-3-one-option",
+      "verdict": "invalid",
+      "requirements": ["ACT-3"],
+      "about": "One option."
+    },
+    {
+      "path": "packages/act-3-option-string",
+      "verdict": "invalid",
+      "requirements": ["ACT-3"],
+      "about": "An option that is a string."
+    },
+    {
+      "path": "packages/act-4-twice",
+      "verdict": "invalid",
+      "requirements": ["ACT-4"],
+      "about": "Two options with one identifier."
+    },
+    {
+      "path": "packages/act-5-array",
+      "verdict": "invalid",
+      "requirements": ["ACT-5"],
+      "about": "An answer that is an array."
+    },
+    {
+      "path": "packages/act-5-no-answer",
+      "verdict": "invalid",
+      "requirements": ["ACT-5"],
+      "about": "A choice without an answer."
+    },
+    {
+      "path": "packages/act-5-unknown-option",
+      "verdict": "invalid",
+      "requirements": ["ACT-5"],
+      "about": "An answer that names no option."
+    },
+    {
+      "path": "packages/act-7-empty-array",
+      "verdict": "invalid",
+      "requirements": ["ACT-7"],
+      "about": "An empty answers array."
+    },
+    {
+      "path": "packages/act-7-empty-string",
+      "verdict": "invalid",
+      "requirements": ["ACT-7"],
+      "about": "An empty answer."
+    },
+    {
+      "path": "packages/act-7-no-answers",
+      "verdict": "invalid",
+      "requirements": ["ACT-7"],
+      "about": "No answers."
+    },
+    {
+      "path": "packages/act-7-number",
+      "verdict": "invalid",
+      "requirements": ["ACT-7"],
+      "about": "An answer that is a number."
+    },
+    {
+      "path": "packages/act-7-too-long",
+      "verdict": "invalid",
+      "requirements": ["ACT-7"],
+      "about": "An answer of 501 characters."
+    },
+    {
+      "path": "packages/act-8-identical",
+      "verdict": "invalid",
+      "requirements": ["ACT-8"],
+      "about": "An answer twice."
+    },
+    {
+      "path": "packages/act-8-nfc",
+      "verdict": "invalid",
+      "requirements": ["ACT-8"],
+      "about": "Two answers equal in NFC: precomposed and combining é."
+    },
+    {
+      "path": "packages/act-9-number",
+      "verdict": "invalid",
+      "requirements": ["ACT-9"],
+      "about": "answerLanguage is a number."
+    },
+    {
+      "path": "packages/cnt-1-materials-object",
+      "verdict": "invalid",
+      "requirements": ["CNT-1"],
+      "about": "materials is an object."
+    },
+    {
+      "path": "packages/cnt-1-no-activities",
+      "verdict": "invalid",
+      "requirements": ["CNT-1"],
+      "about": "No activities array."
+    },
+    {
+      "path": "packages/cnt-1-record-array",
+      "verdict": "invalid",
+      "requirements": ["CNT-1"],
+      "about": "A record that is an array."
+    },
+    {
+      "path": "packages/cnt-1-record-string",
+      "verdict": "invalid",
+      "requirements": ["CNT-1"],
+      "about": "A record that is a string."
+    },
+    {
+      "path": "packages/cnt-10-empty",
+      "verdict": "invalid",
+      "requirements": ["CNT-10"],
+      "about": "An empty tag."
+    },
+    {
+      "path": "packages/cnt-10-string",
+      "verdict": "invalid",
+      "requirements": ["CNT-10", "CNT-4"],
+      "about": "tags is a string."
+    },
+    {
+      "path": "packages/cnt-10-too-long",
+      "verdict": "invalid",
+      "requirements": ["CNT-10"],
+      "about": "A tag of 65 characters."
+    },
+    {
+      "path": "packages/cnt-10-twice",
+      "verdict": "invalid",
+      "requirements": ["CNT-10"],
+      "about": "A tag twice."
+    },
+    {
+      "path": "packages/cnt-2-empty",
+      "verdict": "invalid",
+      "requirements": ["CNT-2"],
+      "about": "Both arrays empty."
+    },
+    {
+      "path": "on-demand/cnt-3-too-many-records",
+      "verdict": "invalid",
+      "requirements": ["CNT-3"],
+      "about": "10,001 records."
+    },
+    {
+      "path": "packages/cnt-4-body-string",
+      "verdict": "invalid",
+      "requirements": ["CNT-4", "TXT-4"],
+      "about": "A body that is a string."
+    },
+    {
+      "path": "packages/cnt-4-no-body",
+      "verdict": "invalid",
+      "requirements": ["CNT-4"],
+      "about": "A material without a body."
+    },
+    {
+      "path": "packages/cnt-4-no-id",
+      "verdict": "invalid",
+      "requirements": ["CNT-4"],
+      "about": "A material without an id."
+    },
+    {
+      "path": "packages/cnt-4-number-id",
+      "verdict": "invalid",
+      "requirements": ["CNT-4", "CNT-6"],
+      "about": "A material id that is a number."
+    },
+    {
+      "path": "packages/cnt-5-explanation-null",
+      "verdict": "invalid",
+      "requirements": ["CNT-5", "TXT-4"],
+      "about": "explanation is null."
+    },
+    {
+      "path": "packages/cnt-5-no-id",
+      "verdict": "invalid",
+      "requirements": ["CNT-5"],
+      "about": "An activity without an id."
+    },
+    {
+      "path": "packages/cnt-5-no-prompt",
+      "verdict": "invalid",
+      "requirements": ["CNT-5"],
+      "about": "An activity without a prompt."
+    },
+    {
+      "path": "packages/cnt-5-no-type",
+      "verdict": "invalid",
+      "requirements": ["CNT-5"],
+      "about": "An activity without a type."
+    },
+    {
+      "path": "packages/cnt-5-no-type-other-member",
+      "verdict": "invalid",
+      "requirements": ["CNT-5", "JSON-7"],
+      "about": "Without a type, only the common members are defined, so another member is unknown."
+    },
+    {
+      "path": "packages/cnt-5-number-type",
+      "verdict": "invalid",
+      "requirements": ["CNT-5"],
+      "about": "A type that is a number."
+    },
+    {
+      "path": "packages/cnt-5-prompt-string",
+      "verdict": "invalid",
+      "requirements": ["CNT-5", "TXT-4"],
+      "about": "A prompt that is a string."
+    },
+    {
+      "path": "packages/cnt-5-unknown-type-no-prompt",
+      "verdict": "invalid",
+      "requirements": ["CNT-5", "ACT-1"],
+      "about": "The common members still apply to an unknown type."
+    },
+    {
+      "path": "packages/cnt-6-empty",
+      "verdict": "invalid",
+      "requirements": ["CNT-6"],
+      "about": "An empty identifier."
+    },
+    {
+      "path": "packages/cnt-6-leading-underscore",
+      "verdict": "invalid",
+      "requirements": ["CNT-6"],
+      "about": "A leading underscore."
+    },
+    {
+      "path": "packages/cnt-6-non-ascii",
+      "verdict": "invalid",
+      "requirements": ["CNT-6"],
+      "about": "A non-ASCII letter."
+    },
+    {
+      "path": "packages/cnt-6-option",
+      "verdict": "invalid",
+      "requirements": ["CNT-6", "ACT-3"],
+      "about": "A malformed option identifier."
+    },
+    {
+      "path": "packages/cnt-6-space",
+      "verdict": "invalid",
+      "requirements": ["CNT-6"],
+      "about": "A space."
+    },
+    {
+      "path": "packages/cnt-6-too-long",
+      "verdict": "invalid",
+      "requirements": ["CNT-6"],
+      "about": "65 characters."
+    },
+    {
+      "path": "packages/cnt-6-trailing-newline",
+      "verdict": "invalid",
+      "requirements": ["CNT-6"],
+      "about": "A line feed at the end."
+    },
+    {
+      "path": "packages/cnt-7-material-and-activity",
+      "verdict": "invalid",
+      "requirements": ["CNT-7"],
+      "about": "A material and an activity with one identifier."
+    },
+    {
+      "path": "packages/cnt-7-two-materials",
+      "verdict": "invalid",
+      "requirements": ["CNT-7"],
+      "about": "Two materials with one identifier."
+    },
+    {
+      "path": "packages/cnt-9-activity-cited",
+      "verdict": "invalid",
+      "requirements": ["CNT-9"],
+      "about": "A citation of an activity."
+    },
+    {
+      "path": "packages/cnt-9-string",
+      "verdict": "invalid",
+      "requirements": ["CNT-9", "CNT-5"],
+      "about": "materials is a string."
+    },
+    {
+      "path": "packages/cnt-9-twice",
+      "verdict": "invalid",
+      "requirements": ["CNT-9"],
+      "about": "A material cited twice."
+    },
+    {
+      "path": "packages/cnt-9-unknown",
+      "verdict": "invalid",
+      "requirements": ["CNT-9"],
+      "about": "A citation of no material."
+    },
+    {
+      "path": "packages/ext-1-http",
+      "verdict": "invalid",
+      "requirements": ["EXT-1"],
+      "about": "An http URI."
+    },
+    {
+      "path": "packages/ext-1-no-version",
+      "verdict": "invalid",
+      "requirements": ["EXT-1"],
+      "about": "No version segment."
+    },
+    {
+      "path": "packages/ext-1-query",
+      "verdict": "invalid",
+      "requirements": ["EXT-1"],
+      "about": "A query."
+    },
+    {
+      "path": "packages/ext-1-too-long",
+      "verdict": "invalid",
+      "requirements": ["EXT-1"],
+      "about": "A name of 201 characters."
+    },
+    {
+      "path": "packages/ext-1-trailing-slash",
+      "verdict": "invalid",
+      "requirements": ["EXT-1"],
+      "about": "A slash after the version."
+    },
+    {
+      "path": "packages/ext-1-uppercase-host",
+      "verdict": "invalid",
+      "requirements": ["EXT-1"],
+      "about": "An uppercase host."
+    },
+    {
+      "path": "packages/ext-1-version-zero",
+      "verdict": "invalid",
+      "requirements": ["EXT-1"],
+      "about": "Version 0."
+    },
+    {
+      "path": "packages/ext-2-array",
+      "verdict": "invalid",
+      "requirements": ["EXT-2"],
+      "about": "An extension that is an array."
+    },
+    {
+      "path": "packages/ext-2-string",
+      "verdict": "invalid",
+      "requirements": ["EXT-2"],
+      "about": "An extension that is a string."
+    },
+    {
+      "path": "packages/json-1-byte-order-mark",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "The manifest begins with a byte order mark."
+    },
+    {
+      "path": "packages/json-1-comment",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "A comment."
+    },
+    {
+      "path": "packages/json-1-control-character",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "An unescaped tab in a string."
+    },
+    {
+      "path": "packages/json-1-empty-file",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "An empty content document."
+    },
+    {
+      "path": "generated/json-1-encoded-surrogate",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "A surrogate encoded as bytes, which UTF-8 does not allow."
+    },
+    {
+      "path": "generated/json-1-invalid-utf8",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "A manifest that is not UTF-8."
+    },
+    {
+      "path": "packages/json-1-leading-zero",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "A number with a leading zero."
+    },
+    {
+      "path": "packages/json-1-not-a-number",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "NaN is not a JSON value."
+    },
+    {
+      "path": "packages/json-1-single-quotes",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "A string in single quotes."
+    },
+    {
+      "path": "packages/json-1-trailing-comma",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "A comma before a closing brace."
+    },
+    {
+      "path": "packages/json-1-two-values",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "A second value after the first."
+    },
+    {
+      "path": "packages/json-1-unclosed",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "Nesting that is never closed."
+    },
+    {
+      "path": "packages/json-2-content-string",
+      "verdict": "invalid",
+      "requirements": ["JSON-2"],
+      "about": "The content document is a string."
+    },
+    {
+      "path": "packages/json-2-manifest-array",
+      "verdict": "invalid",
+      "requirements": ["JSON-2"],
+      "about": "The manifest is an array."
+    },
+    {
+      "path": "packages/json-3-duplicate-member",
+      "verdict": "invalid",
+      "requirements": ["JSON-3"],
+      "about": "A member twice in the manifest."
+    },
+    {
+      "path": "packages/json-3-escaped-duplicate",
+      "verdict": "invalid",
+      "requirements": ["JSON-3"],
+      "about": "Two names equal once escapes are decoded."
+    },
+    {
+      "path": "packages/json-4-lone-surrogate",
+      "verdict": "invalid",
+      "requirements": ["JSON-4"],
+      "about": "An unpaired high surrogate in extension data."
+    },
+    {
+      "path": "packages/json-4-member-name",
+      "verdict": "invalid",
+      "requirements": ["JSON-4"],
+      "about": "An unpaired surrogate in a member name."
+    },
+    {
+      "path": "packages/json-4-reversed-pair",
+      "verdict": "invalid",
+      "requirements": ["JSON-4"],
+      "about": "A surrogate pair in the wrong order."
+    },
+    {
+      "path": "packages/json-5-depth-33",
+      "verdict": "invalid",
+      "requirements": ["JSON-5"],
+      "about": "Objects and arrays nested 33 deep."
+    },
+    {
+      "path": "packages/json-5-very-deep",
+      "verdict": "invalid",
+      "requirements": ["JSON-5"],
+      "about": "One hundred thousand nested arrays."
+    },
+    {
+      "path": "packages/json-6-huge-number",
+      "verdict": "invalid",
+      "requirements": ["JSON-6"],
+      "about": "A number with no finite binary64 value."
+    },
+    {
+      "path": "packages/json-7-activity-member",
+      "verdict": "invalid",
+      "requirements": ["JSON-7"],
+      "about": "A member of another activity type."
+    },
+    {
+      "path": "packages/json-7-answer-member",
+      "verdict": "invalid",
+      "requirements": ["JSON-7", "ACT-10"],
+      "about": "An unknown member of a number answer."
+    },
+    {
+      "path": "generated/json-7-attachment",
+      "verdict": "invalid",
+      "requirements": ["JSON-7"],
+      "about": "An unknown member of an attachment."
+    },
+    {
+      "path": "packages/json-7-content-member",
+      "verdict": "invalid",
+      "requirements": ["JSON-7"],
+      "about": "An unknown member of the content document."
+    },
+    {
+      "path": "packages/json-7-manifest-member",
+      "verdict": "invalid",
+      "requirements": ["JSON-7"],
+      "about": "An unknown member of the manifest."
+    },
+    {
+      "path": "packages/json-7-material-member",
+      "verdict": "invalid",
+      "requirements": ["JSON-7"],
+      "about": "An unknown member of a material."
+    },
+    {
+      "path": "packages/json-7-option-member",
+      "verdict": "invalid",
+      "requirements": ["JSON-7", "ACT-3"],
+      "about": "An unknown member of an option."
+    },
+    {
+      "path": "packages/json-7-prototype-name",
+      "verdict": "invalid",
+      "requirements": ["JSON-7"],
+      "about": "A member named like a property of every JavaScript object."
+    },
+    {
+      "path": "packages/json-7-text-object-member",
+      "verdict": "invalid",
+      "requirements": ["JSON-7"],
+      "about": "An unknown member of a text object."
+    },
+    {
+      "path": "packages/lang-1-answer-language",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "ACT-9"],
+      "about": "A malformed answerLanguage."
+    },
+    {
+      "path": "generated/lang-1-attachment",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MED-6"],
+      "about": "A malformed language on an attachment."
+    },
+    {
+      "path": "packages/lang-1-empty",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "An empty tag."
+    },
+    {
+      "path": "packages/lang-1-empty-extension",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "A singleton without a subtag."
+    },
+    {
+      "path": "packages/lang-1-extlang-four",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "Four extended language subtags."
+    },
+    {
+      "path": "packages/lang-1-kelvin",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "A non-ASCII letter that lowercases to an ASCII one."
+    },
+    {
+      "path": "packages/lang-1-long-subtag",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "A subtag of nine characters."
+    },
+    {
+      "path": "packages/lang-1-repeated-singleton",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "A singleton twice."
+    },
+    {
+      "path": "packages/lang-1-repeated-variant",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "A variant twice."
+    },
+    {
+      "path": "packages/lang-1-repeated-variant-case",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "A variant twice, in different cases."
+    },
+    {
+      "path": "packages/lang-1-script-twice",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "Two scripts."
+    },
+    {
+      "path": "packages/lang-1-text-object",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "TXT-4"],
+      "about": "A malformed language on a text object."
+    },
+    {
+      "path": "packages/lang-1-too-long",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "A tag of 101 characters."
+    },
+    {
+      "path": "packages/lang-1-trailing-hyphen",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "A hyphen at the end."
+    },
+    {
+      "path": "packages/lang-1-underscore",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "An underscore."
+    },
+    {
+      "path": "packages/lang-1-x-alone",
+      "verdict": "invalid",
+      "requirements": ["LANG-1", "MAN-5"],
+      "about": "A private use prefix alone."
+    },
+    {
+      "path": "on-demand/lim-1-directories",
+      "verdict": "invalid",
+      "requirements": ["LIM-1", "PKG-4"],
+      "about": "Directories count as entries."
+    },
+    {
+      "path": "on-demand/lim-1-entries",
+      "verdict": "invalid",
+      "requirements": ["LIM-1"],
+      "about": "1,001 entries."
+    },
+    {
+      "path": "on-demand/lim-1-entries.braivo",
+      "verdict": "invalid",
+      "requirements": ["LIM-1"],
+      "about": "1,001 entries, one of them an implied directory."
+    },
+    {
+      "path": "generated/lim-2-archive.braivo",
+      "verdict": "invalid",
+      "requirements": ["LIM-2"],
+      "about": "A manifest of over 1 MiB in a few kilobytes."
+    },
+    {
+      "path": "on-demand/lim-2-manifest",
+      "verdict": "invalid",
+      "requirements": ["LIM-2"],
+      "about": "A manifest of 1 MiB and a byte."
+    },
+    {
+      "path": "on-demand/lim-3-content",
+      "verdict": "invalid",
+      "requirements": ["LIM-3"],
+      "about": "A content document of 16 MiB and a byte."
+    },
+    {
+      "path": "generated/lim-3-declared.braivo",
+      "verdict": "invalid",
+      "requirements": ["LIM-3"],
+      "about": "A declared content size over the limit; the data, which is wrong, is not read."
+    },
+    {
+      "path": "on-demand/lim-4-asset",
+      "verdict": "invalid",
+      "requirements": ["LIM-4"],
+      "about": "An asset of 32 MiB and a byte."
+    },
+    {
+      "path": "generated/lim-4-declared.braivo",
+      "verdict": "invalid",
+      "requirements": ["LIM-4"],
+      "about": "A declared asset size over the limit."
+    },
+    {
+      "path": "generated/lim-5-declared.braivo",
+      "verdict": "invalid",
+      "requirements": ["LIM-5"],
+      "about": "Declared sizes that add up over the limit."
+    },
+    {
+      "path": "on-demand/lim-5-total",
+      "verdict": "invalid",
+      "requirements": ["LIM-5"],
+      "about": "17 assets of 31 MiB."
+    },
+    {
+      "path": "on-demand/lim-6-archive.braivo",
+      "verdict": "invalid",
+      "requirements": ["LIM-6"],
+      "about": "An archive of 256 MiB and a byte."
+    },
+    {
+      "path": "packages/man-1-no-version",
+      "verdict": "invalid",
+      "requirements": ["MAN-1"],
+      "about": "No formatVersion."
+    },
+    {
+      "path": "packages/man-1-number-version",
+      "verdict": "invalid",
+      "requirements": ["MAN-1"],
+      "about": "formatVersion is a number."
+    },
+    {
+      "path": "packages/man-11-array",
+      "verdict": "invalid",
+      "requirements": ["MAN-11"],
+      "about": "attribution is an array."
+    },
+    {
+      "path": "packages/man-11-empty",
+      "verdict": "invalid",
+      "requirements": ["MAN-11"],
+      "about": "Empty attribution."
+    },
+    {
+      "path": "packages/man-11-too-long",
+      "verdict": "invalid",
+      "requirements": ["MAN-11"],
+      "about": "Attribution of 20,001 characters."
+    },
+    {
+      "path": "packages/man-2-no-id",
+      "verdict": "invalid",
+      "requirements": ["MAN-2"],
+      "about": "No id."
+    },
+    {
+      "path": "packages/man-2-trailing-newline",
+      "verdict": "invalid",
+      "requirements": ["MAN-2"],
+      "about": "A line feed after the UUID."
+    },
+    {
+      "path": "packages/man-2-uppercase",
+      "verdict": "invalid",
+      "requirements": ["MAN-2"],
+      "about": "An uppercase UUID."
+    },
+    {
+      "path": "packages/man-2-variant",
+      "verdict": "invalid",
+      "requirements": ["MAN-2"],
+      "about": "A UUID of another variant."
+    },
+    {
+      "path": "packages/man-2-version-1",
+      "verdict": "invalid",
+      "requirements": ["MAN-2"],
+      "about": "A version 1 UUID."
+    },
+    {
+      "path": "packages/man-3-empty",
+      "verdict": "invalid",
+      "requirements": ["MAN-3"],
+      "about": "An empty title."
+    },
+    {
+      "path": "packages/man-3-no-title",
+      "verdict": "invalid",
+      "requirements": ["MAN-3"],
+      "about": "No title."
+    },
+    {
+      "path": "packages/man-3-null",
+      "verdict": "invalid",
+      "requirements": ["MAN-3"],
+      "about": "null does not stand for an absent member."
+    },
+    {
+      "path": "packages/man-3-too-long",
+      "verdict": "invalid",
+      "requirements": ["MAN-3"],
+      "about": "A title of 201 characters."
+    },
+    {
+      "path": "packages/man-4-empty",
+      "verdict": "invalid",
+      "requirements": ["MAN-4"],
+      "about": "An empty description."
+    },
+    {
+      "path": "packages/man-4-too-long",
+      "verdict": "invalid",
+      "requirements": ["MAN-4"],
+      "about": "A description of 2,001 characters."
+    },
+    {
+      "path": "packages/man-5-no-language",
+      "verdict": "invalid",
+      "requirements": ["MAN-5"],
+      "about": "No language."
+    },
+    {
+      "path": "packages/man-5-number",
+      "verdict": "invalid",
+      "requirements": ["MAN-5"],
+      "about": "language is a number."
+    },
+    {
+      "path": "packages/man-6-deprecated",
+      "verdict": "invalid",
+      "requirements": ["MAN-6"],
+      "about": "A deprecated license identifier."
+    },
+    {
+      "path": "packages/man-6-expression",
+      "verdict": "invalid",
+      "requirements": ["MAN-6"],
+      "about": "A license expression."
+    },
+    {
+      "path": "packages/man-6-license-ref",
+      "verdict": "invalid",
+      "requirements": ["MAN-6"],
+      "about": "A LicenseRef identifier."
+    },
+    {
+      "path": "packages/man-6-null",
+      "verdict": "invalid",
+      "requirements": ["MAN-6"],
+      "about": "license is null."
+    },
+    {
+      "path": "packages/man-6-other-case",
+      "verdict": "invalid",
+      "requirements": ["MAN-6"],
+      "about": "A listed identifier spelled in another case."
+    },
+    {
+      "path": "packages/man-6-unknown",
+      "verdict": "invalid",
+      "requirements": ["MAN-6"],
+      "about": "A license identifier that is not listed."
+    },
+    {
+      "path": "packages/man-7-array",
+      "verdict": "invalid",
+      "requirements": ["MAN-7"],
+      "about": "assets is an array."
+    },
+    {
+      "path": "packages/man-7-null",
+      "verdict": "invalid",
+      "requirements": ["MAN-7"],
+      "about": "assets is null."
+    },
+    {
+      "path": "generated/man-7-outside-assets",
+      "verdict": "invalid",
+      "requirements": ["MAN-7"],
+      "about": "An asset path outside assets/."
+    },
+    {
+      "path": "packages/man-7-path-device",
+      "verdict": "invalid",
+      "requirements": ["MAN-7", "PKG-2"],
+      "about": "An asset path with a Windows device name."
+    },
+    {
+      "path": "packages/man-7-path-too-long",
+      "verdict": "invalid",
+      "requirements": ["MAN-7", "PKG-2"],
+      "about": "An asset path of more than 200 bytes."
+    },
+    {
+      "path": "packages/man-7-path-traversal",
+      "verdict": "invalid",
+      "requirements": ["MAN-7", "PKG-2"],
+      "about": "An asset path that leaves assets/."
+    },
+    {
+      "path": "packages/man-7-path-uppercase",
+      "verdict": "invalid",
+      "requirements": ["MAN-7", "PKG-2"],
+      "about": "An asset path with an uppercase letter, which no file can have."
+    },
+    {
+      "path": "generated/man-7-type-not-string",
+      "verdict": "invalid",
+      "requirements": ["MAN-7", "MED-1"],
+      "about": "A media type that is a number."
+    },
+    {
+      "path": "packages/man-8-array",
+      "verdict": "invalid",
+      "requirements": ["MAN-8"],
+      "about": "extensions is an array."
+    },
+    {
+      "path": "generated/med-1-mismatch",
+      "verdict": "invalid",
+      "requirements": ["MED-1"],
+      "about": "A path ending in .jpg declared as image/png."
+    },
+    {
+      "path": "packages/med-1-no-extension",
+      "verdict": "invalid",
+      "requirements": ["MED-1"],
+      "about": "A path without the ending of its media type."
+    },
+    {
+      "path": "packages/med-1-unlisted-type",
+      "verdict": "invalid",
+      "requirements": ["MED-1"],
+      "about": "A media type that is not allowed."
+    },
+    {
+      "path": "generated/med-10-alt",
+      "verdict": "invalid",
+      "requirements": ["MED-10"],
+      "about": "Audio with alt."
+    },
+    {
+      "path": "generated/med-10-no-transcript",
+      "verdict": "invalid",
+      "requirements": ["MED-10"],
+      "about": "Audio without a transcript."
+    },
+    {
+      "path": "generated/med-2-after-end",
+      "verdict": "invalid",
+      "requirements": ["MED-2"],
+      "about": "A byte after IEND."
+    },
+    {
+      "path": "generated/med-2-animated",
+      "verdict": "invalid",
+      "requirements": ["MED-2"],
+      "about": "An animated PNG."
+    },
+    {
+      "path": "generated/med-2-chunk-overrun",
+      "verdict": "invalid",
+      "requirements": ["MED-2"],
+      "about": "A chunk longer than the file."
+    },
+    {
+      "path": "generated/med-2-empty-data",
+      "verdict": "invalid",
+      "requirements": ["MED-2"],
+      "about": "Only an empty IDAT."
+    },
+    {
+      "path": "generated/med-2-end-with-data",
+      "verdict": "invalid",
+      "requirements": ["MED-2"],
+      "about": "An IEND with data."
+    },
+    {
+      "path": "generated/med-2-header-not-first",
+      "verdict": "invalid",
+      "requirements": ["MED-2"],
+      "about": "Another chunk before IHDR."
+    },
+    {
+      "path": "generated/med-2-header-only",
+      "verdict": "invalid",
+      "requirements": ["MED-2"],
+      "about": "A signature and a header, no image data."
+    },
+    {
+      "path": "generated/med-2-no-end",
+      "verdict": "invalid",
+      "requirements": ["MED-2"],
+      "about": "No IEND."
+    },
+    {
+      "path": "generated/med-2-not-png",
+      "verdict": "invalid",
+      "requirements": ["MED-2"],
+      "about": "A JPEG file declared as PNG."
+    },
+    {
+      "path": "generated/med-2-short-header",
+      "verdict": "invalid",
+      "requirements": ["MED-2"],
+      "about": "An IHDR of 12 bytes."
+    },
+    {
+      "path": "generated/med-3-end-at-once",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "The end of image follows the scan segment with no byte between."
+    },
+    {
+      "path": "generated/med-3-frame-after-scan",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "The frame header follows the start of scan."
+    },
+    {
+      "path": "generated/med-3-no-end",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "No end of image."
+    },
+    {
+      "path": "generated/med-3-no-frame",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "No frame header."
+    },
+    {
+      "path": "generated/med-3-no-scan",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "An end of image before the start of scan."
+    },
+    {
+      "path": "generated/med-3-not-jpeg",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "A PNG file declared as JPEG."
+    },
+    {
+      "path": "generated/med-3-segment-overrun",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "A segment longer than the file."
+    },
+    {
+      "path": "generated/med-3-short-length",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "A segment length of 1."
+    },
+    {
+      "path": "generated/med-3-stray-byte",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "A byte where a marker is expected."
+    },
+    {
+      "path": "generated/med-3-stuffed-marker",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "FF 00 where a marker is expected."
+    },
+    {
+      "path": "generated/med-3-two-end-markers",
+      "verdict": "invalid",
+      "requirements": ["MED-3"],
+      "about": "No byte between the scan segment and the first end of image, though a second follows."
+    },
+    {
+      "path": "generated/med-4-bad-bitrate",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "Bitrate index 15."
+    },
+    {
+      "path": "generated/med-4-free-bitrate",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "Bitrate index 0."
+    },
+    {
+      "path": "generated/med-4-id3-flags",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "A flag that version 2.3 does not define."
+    },
+    {
+      "path": "generated/med-4-id3-footer",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "A version 4 tag without the footer it flags."
+    },
+    {
+      "path": "generated/med-4-id3-overrun",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "A tag longer than the file."
+    },
+    {
+      "path": "generated/med-4-id3-revision",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "An ID3 revision of FF."
+    },
+    {
+      "path": "generated/med-4-id3-size",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "A size byte of 80 or more."
+    },
+    {
+      "path": "generated/med-4-id3-version",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "An ID3 tag of version 5."
+    },
+    {
+      "path": "generated/med-4-layer-two",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "Layer II."
+    },
+    {
+      "path": "generated/med-4-no-sync",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "The frame synchronization bits are not all set."
+    },
+    {
+      "path": "generated/med-4-not-mp3",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "A PNG file declared as MP3."
+    },
+    {
+      "path": "generated/med-4-reserved-rate",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "The reserved sampling rate."
+    },
+    {
+      "path": "generated/med-4-reserved-version",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "The reserved MPEG version."
+    },
+    {
+      "path": "generated/med-4-too-short",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "19 bytes after the frame header."
+    },
+    {
+      "path": "generated/med-4-two-tags",
+      "verdict": "invalid",
+      "requirements": ["MED-4"],
+      "about": "A second ID3 tag before the frame."
+    },
+    {
+      "path": "generated/med-5-jpeg-zero-height",
+      "verdict": "invalid",
+      "requirements": ["MED-5"],
+      "about": "A JPEG 0 pixels high."
+    },
+    {
+      "path": "generated/med-5-too-many-pixels",
+      "verdict": "invalid",
+      "requirements": ["MED-5"],
+      "about": "A PNG of more than 25,000,000 pixels."
+    },
+    {
+      "path": "generated/med-5-too-wide",
+      "verdict": "invalid",
+      "requirements": ["MED-5"],
+      "about": "A PNG 8,193 pixels wide."
+    },
+    {
+      "path": "generated/med-5-zero-width",
+      "verdict": "invalid",
+      "requirements": ["MED-5"],
+      "about": "A PNG 0 pixels wide."
+    },
+    {
+      "path": "generated/med-6-alt-too-long",
+      "verdict": "invalid",
+      "requirements": ["MED-6"],
+      "about": "alt of 1,001 characters."
+    },
+    {
+      "path": "generated/med-6-empty-transcript",
+      "verdict": "invalid",
+      "requirements": ["MED-6"],
+      "about": "An empty transcript."
+    },
+    {
+      "path": "generated/med-6-missing-asset",
+      "verdict": "invalid",
+      "requirements": ["MED-6"],
+      "about": "An attachment without an asset."
+    },
+    {
+      "path": "packages/med-6-not-array",
+      "verdict": "invalid",
+      "requirements": ["MED-6"],
+      "about": "attachments is an object."
+    },
+    {
+      "path": "generated/med-6-not-object",
+      "verdict": "invalid",
+      "requirements": ["MED-6"],
+      "about": "An attachment that is a string."
+    },
+    {
+      "path": "generated/med-7-other-case",
+      "verdict": "invalid",
+      "requirements": ["MED-7"],
+      "about": "assets/A.png does not name assets/a.png (PKG-9)."
+    },
+    {
+      "path": "generated/med-7-other-spelling",
+      "verdict": "invalid",
+      "requirements": ["MED-7"],
+      "about": "assets/./a.png does not name assets/a.png: paths are not normalized (PKG-9)."
+    },
+    {
+      "path": "packages/med-7-undeclared",
+      "verdict": "invalid",
+      "requirements": ["MED-7"],
+      "about": "An attachment of an asset that is not declared."
+    },
+    {
+      "path": "generated/med-8-twice",
+      "verdict": "invalid",
+      "requirements": ["MED-8"],
+      "about": "One asset attached twice to a record."
+    },
+    {
+      "path": "generated/med-9-no-alt",
+      "verdict": "invalid",
+      "requirements": ["MED-9"],
+      "about": "An image without alt."
+    },
+    {
+      "path": "generated/med-9-transcript",
+      "verdict": "invalid",
+      "requirements": ["MED-9"],
+      "about": "An image with a transcript."
+    },
+    {
+      "path": "generated/pkg-1-empty-archive.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-1"],
+      "about": "An archive with no entry."
+    },
+    {
+      "path": "on-demand/pkg-1-empty-directory",
+      "verdict": "invalid",
+      "requirements": ["PKG-1"],
+      "about": "An empty root: it lacks the documents, and PKG-4 does not apply to it."
+    },
+    {
+      "path": "packages/pkg-1-manifest-directory",
+      "verdict": "invalid",
+      "requirements": ["PKG-1"],
+      "about": "manifest.json is a directory."
+    },
+    {
+      "path": "packages/pkg-1-no-content",
+      "verdict": "invalid",
+      "requirements": ["PKG-1"],
+      "about": "No content document."
+    },
+    {
+      "path": "packages/pkg-1-no-manifest",
+      "verdict": "invalid",
+      "requirements": ["PKG-1"],
+      "about": "No manifest."
+    },
+    {
+      "path": "generated/pkg-1-no-manifest.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-1"],
+      "about": "No manifest; the broken content entry is never read."
+    },
+    {
+      "path": "on-demand/pkg-10-broken-link",
+      "verdict": "invalid",
+      "requirements": ["PKG-10"],
+      "about": "A link to nothing."
+    },
+    {
+      "path": "on-demand/pkg-10-linked-content",
+      "verdict": "invalid",
+      "requirements": ["PKG-10"],
+      "about": "content.json links to an endless device, which must not be read (PKG-11)."
+    },
+    {
+      "path": "on-demand/pkg-10-linked-directory",
+      "verdict": "invalid",
+      "requirements": ["PKG-10"],
+      "about": "assets links to a directory outside the package, which must not be listed (PKG-11)."
+    },
+    {
+      "path": "on-demand/pkg-10-named-pipe",
+      "verdict": "invalid",
+      "requirements": ["PKG-10"],
+      "about": "A named pipe, which must not be opened."
+    },
+    {
+      "path": "on-demand/pkg-10-symbolic-link",
+      "verdict": "invalid",
+      "requirements": ["PKG-10"],
+      "about": "A symbolic link beside the documents."
+    },
+    {
+      "path": "generated/pkg-2-asset-is-directory.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-2", "PKG-3"],
+      "about": "A declared asset is a directory."
+    },
+    {
+      "path": "packages/pkg-2-missing-asset",
+      "verdict": "invalid",
+      "requirements": ["PKG-2"],
+      "about": "A declared asset that is no file."
+    },
+    {
+      "path": "packages/pkg-3-undeclared-asset",
+      "verdict": "invalid",
+      "requirements": ["PKG-3"],
+      "about": "A file under assets/ that the manifest does not declare."
+    },
+    {
+      "path": "packages/pkg-3-undeclared-file",
+      "verdict": "invalid",
+      "requirements": ["PKG-3"],
+      "about": "A file that is neither a document nor an asset."
+    },
+    {
+      "path": "on-demand/pkg-4-empty-directory",
+      "verdict": "invalid",
+      "requirements": ["PKG-4"],
+      "about": "An empty directory."
+    },
+    {
+      "path": "generated/pkg-4-empty-directory.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-4"],
+      "about": "A directory entry for a directory without files."
+    },
+    {
+      "path": "on-demand/pkg-4-nested-empty-directories",
+      "verdict": "invalid",
+      "requirements": ["PKG-4"],
+      "about": "Directories that hold only a directory."
+    },
+    {
+      "path": "generated/pkg-5-absolute.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "An absolute path."
+    },
+    {
+      "path": "generated/pkg-5-backslash.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "A backslash in a name."
+    },
+    {
+      "path": "on-demand/pkg-5-ds-store",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "A .DS_Store file."
+    },
+    {
+      "path": "generated/pkg-5-empty-segment.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "An empty segment."
+    },
+    {
+      "path": "generated/pkg-5-long-segment.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "A name of 65 characters."
+    },
+    {
+      "path": "on-demand/pkg-5-macos-folder",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "A __MACOSX directory."
+    },
+    {
+      "path": "generated/pkg-5-non-ascii.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "A non-ASCII name."
+    },
+    {
+      "path": "on-demand/pkg-5-space",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "A space in a name."
+    },
+    {
+      "path": "generated/pkg-5-trailing-dot.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "A name that ends in a point."
+    },
+    {
+      "path": "generated/pkg-5-traversal.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "The entry ../escape.txt."
+    },
+    {
+      "path": "on-demand/pkg-5-uppercase",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "A Thumbs.db file."
+    },
+    {
+      "path": "generated/pkg-5-uppercase.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "An uppercase letter."
+    },
+    {
+      "path": "on-demand/pkg-6-device-name",
+      "verdict": "invalid",
+      "requirements": ["PKG-6"],
+      "about": "assets/aux.png."
+    },
+    {
+      "path": "generated/pkg-6-device-name.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-6"],
+      "about": "assets/com1.png."
+    },
+    {
+      "path": "on-demand/pkg-7-too-long",
+      "verdict": "invalid",
+      "requirements": ["PKG-7"],
+      "about": "A path of more than 200 bytes."
+    },
+    {
+      "path": "generated/pkg-7-too-long.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-7"],
+      "about": "A path of more than 200 bytes."
+    },
+    {
+      "path": "on-demand/pkg-7-too-many-segments",
+      "verdict": "invalid",
+      "requirements": ["PKG-7"],
+      "about": "Nine segments."
+    },
+    {
+      "path": "generated/pkg-7-too-many-segments.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-7"],
+      "about": "Nine segments."
+    },
+    {
+      "path": "generated/pkg-8-duplicate-directory.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-8"],
+      "about": "Two directory entries with one name."
+    },
+    {
+      "path": "generated/pkg-8-duplicate-name.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-8"],
+      "about": "Two records with one name."
+    },
+    {
+      "path": "generated/pkg-8-file-and-directory.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-8"],
+      "about": "A path that is a file and a directory."
+    },
+    {
+      "path": "generated/stage-1-before-manifest.braivo",
+      "verdict": "invalid",
+      "requirements": ["PKG-5"],
+      "about": "A bad name ends the check before the manifest, which is not JSON."
+    },
+    {
+      "path": "generated/stage-1-before-version.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-6"],
+      "about": "A later version with a disallowed method: stage 1 comes first."
+    },
+    {
+      "path": "generated/stage-2-before-content.braivo",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "A manifest that is not JSON ends the check before the broken content entry."
+    },
+    {
+      "path": "packages/stage-2-before-files",
+      "verdict": "invalid",
+      "requirements": ["JSON-1"],
+      "about": "A manifest that is not JSON ends the check before the file set."
+    },
+    {
+      "path": "generated/stage-2-before-version.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "A later version whose manifest has a wrong CRC-32: stage 2 comes first."
+    },
+    {
+      "path": "packages/stage-3-before-content",
+      "verdict": "invalid",
+      "requirements": ["MAN-1"],
+      "about": "A manifest without a version ends the check before the content document."
+    },
+    {
+      "path": "generated/stage-4-size-before-data.braivo",
+      "verdict": "invalid",
+      "requirements": ["LIM-3", "PKG-3"],
+      "about": "A declared size over its limit: the file set is still checked, and no further data is read."
+    },
+    {
+      "path": "packages/txt-2-answer",
+      "verdict": "invalid",
+      "requirements": ["TXT-2", "ACT-7"],
+      "about": "A line feed in an accepted answer."
+    },
+    {
+      "path": "packages/txt-2-tag",
+      "verdict": "invalid",
+      "requirements": ["TXT-2", "CNT-10"],
+      "about": "A tab in a tag."
+    },
+    {
+      "path": "packages/txt-2-title-line-feed",
+      "verdict": "invalid",
+      "requirements": ["TXT-2", "MAN-3"],
+      "about": "A line feed in the title, which is a line."
+    },
+    {
+      "path": "generated/txt-3-alt-control",
+      "verdict": "invalid",
+      "requirements": ["TXT-3", "MED-6"],
+      "about": "A bell character in alt."
+    },
+    {
+      "path": "packages/txt-3-attribution",
+      "verdict": "invalid",
+      "requirements": ["TXT-3", "MAN-11"],
+      "about": "A null character in attribution."
+    },
+    {
+      "path": "packages/txt-3-body",
+      "verdict": "invalid",
+      "requirements": ["TXT-3", "TXT-4"],
+      "about": "A form feed in Markdown."
+    },
+    {
+      "path": "packages/txt-3-description",
+      "verdict": "invalid",
+      "requirements": ["TXT-3", "MAN-4"],
+      "about": "A C1 control character in the description."
+    },
+    {
+      "path": "packages/txt-4-empty",
+      "verdict": "invalid",
+      "requirements": ["TXT-4"],
+      "about": "An empty text."
+    },
+    {
+      "path": "packages/txt-4-no-text",
+      "verdict": "invalid",
+      "requirements": ["TXT-4"],
+      "about": "A text object without text."
+    },
+    {
+      "path": "packages/txt-4-number-language",
+      "verdict": "invalid",
+      "requirements": ["TXT-4", "LANG-1"],
+      "about": "A text object language that is a number."
+    },
+    {
+      "path": "packages/txt-4-too-long",
+      "verdict": "invalid",
+      "requirements": ["TXT-4"],
+      "about": "Markdown of 20,001 characters."
+    },
+    {
+      "path": "packages/txt-7-image",
+      "verdict": "invalid",
+      "requirements": ["TXT-7"],
+      "about": "An inline image."
+    },
+    {
+      "path": "packages/txt-7-image-after-html",
+      "verdict": "invalid",
+      "requirements": ["TXT-7"],
+      "about": "An image between inline HTML tags."
+    },
+    {
+      "path": "packages/txt-7-image-escaped-backslash",
+      "verdict": "invalid",
+      "requirements": ["TXT-7"],
+      "about": "An image after an escaped backslash."
+    },
+    {
+      "path": "packages/txt-7-image-in-link",
+      "verdict": "invalid",
+      "requirements": ["TXT-7"],
+      "about": "An image inside a link."
+    },
+    {
+      "path": "packages/txt-7-image-in-quote",
+      "verdict": "invalid",
+      "requirements": ["TXT-7"],
+      "about": "An image in a list in a block quote."
+    },
+    {
+      "path": "packages/txt-7-option-label",
+      "verdict": "invalid",
+      "requirements": ["TXT-7"],
+      "about": "An image in an option label."
+    },
+    {
+      "path": "packages/txt-7-reference-image",
+      "verdict": "invalid",
+      "requirements": ["TXT-7"],
+      "about": "A reference image."
+    },
+    {
+      "path": "packages/txt-7-shortcut-image",
+      "verdict": "invalid",
+      "requirements": ["TXT-7"],
+      "about": "A shortcut reference image."
+    },
+    {
+      "path": "packages/txt-7-unknown-type-prompt",
+      "verdict": "invalid",
+      "requirements": ["TXT-7", "ACT-1"],
+      "about": "An image in the prompt of an unknown type."
+    },
+    {
+      "path": "packages/unsupported-version-0-1-1",
+      "verdict": "unsupported",
+      "reason": "version",
+      "about": "Format version \"0.1.1\"."
+    },
+    {
+      "path": "packages/unsupported-version-0-1-space",
+      "verdict": "unsupported",
+      "reason": "version",
+      "about": "Format version \"0.1 \"."
+    },
+    {
+      "path": "packages/unsupported-version-0-2",
+      "verdict": "unsupported",
+      "reason": "version",
+      "about": "Format version \"0.2\"."
+    },
+    {
+      "path": "packages/unsupported-version-1-0",
+      "verdict": "unsupported",
+      "reason": "version",
+      "about": "Format version \"1.0\"."
+    },
+    {
+      "path": "generated/unsupported-version-bad-crc.braivo",
+      "verdict": "unsupported",
+      "reason": "version",
+      "about": "A later version: the wrong CRC-32 of another entry is not judged."
+    },
+    {
+      "path": "packages/unsupported-version-empty",
+      "verdict": "unsupported",
+      "reason": "version",
+      "about": "Format version \"\"."
+    },
+    {
+      "path": "generated/unsupported-version-extra-file.braivo",
+      "verdict": "unsupported",
+      "reason": "version",
+      "about": "A later version with a file this version would refuse."
+    },
+    {
+      "path": "packages/unsupported-version-other-faults",
+      "verdict": "unsupported",
+      "reason": "version",
+      "about": "A version that is not supported: nothing after it is judged, not the manifest, the files, or the content."
+    },
+    {
+      "path": "packages/valid-activities-only",
+      "verdict": "valid",
+      "about": "No materials, one activity."
+    },
+    {
+      "path": "packages/valid-all-members",
+      "verdict": "valid",
+      "about": "Every member the core defines, other than assets and attachments."
+    },
+    {
+      "path": "packages/valid-answers",
+      "verdict": "valid",
+      "about": "Answers that differ in case, spacing, or only under compatibility normalization are distinct."
+    },
+    {
+      "path": "on-demand/valid-attached-in-subdirectory",
+      "verdict": "valid",
+      "about": "An asset in a subdirectory."
+    },
+    {
+      "path": "on-demand/valid-cnt-3-records",
+      "verdict": "valid",
+      "about": "Exactly 10,000 records."
+    },
+    {
+      "path": "packages/valid-control-characters",
+      "verdict": "valid",
+      "about": "Tab, line feed, and carriage return in plain text and Markdown."
+    },
+    {
+      "path": "packages/valid-decimals",
+      "verdict": "valid",
+      "about": "Intervals compared exactly: -0 equals 0, trailing zeros change nothing, and 40 characters."
+    },
+    {
+      "path": "packages/valid-extensions",
+      "verdict": "valid",
+      "about": "Extension data is limited only by the JSON rules, whatever it looks like."
+    },
+    {
+      "path": "packages/valid-identifiers",
+      "verdict": "valid",
+      "about": "Identifiers are case-sensitive; option identifiers repeat across activities and may equal record identifiers."
+    },
+    {
+      "path": "packages/valid-json-extremes",
+      "verdict": "valid",
+      "about": "Depth 32, the largest numbers, an escaped member name, and odd member names."
+    },
+    {
+      "path": "packages/valid-language-tags",
+      "verdict": "valid",
+      "about": "Well-formed tags, including private use, grandfathered, and the longest allowed."
+    },
+    {
+      "path": "on-demand/valid-lim-1-entries",
+      "verdict": "valid",
+      "about": "Exactly 1,000 entries."
+    },
+    {
+      "path": "on-demand/valid-lim-1-entries.braivo",
+      "verdict": "valid",
+      "about": "Exactly 1,000 entries, with the directory implied."
+    },
+    {
+      "path": "on-demand/valid-lim-2-manifest",
+      "verdict": "valid",
+      "about": "A manifest of exactly 1 MiB."
+    },
+    {
+      "path": "on-demand/valid-lim-3-content",
+      "verdict": "valid",
+      "about": "A content document of exactly 16 MiB."
+    },
+    {
+      "path": "on-demand/valid-lim-4-asset",
+      "verdict": "valid",
+      "about": "An asset of exactly 32 MiB."
+    },
+    {
+      "path": "packages/valid-longest-strings",
+      "verdict": "valid",
+      "about": "Strings at their limits, counted in code points: each 😀 is one character and two UTF-16 code units."
+    },
+    {
+      "path": "generated/valid-media",
+      "verdict": "valid",
+      "about": "PNG, JPEG, and MP3 assets; one is attached by nothing, which MED-13 lets a validator warn about."
+    },
+    {
+      "path": "generated/valid-media-variants",
+      "verdict": "valid",
+      "about": "The largest dimensions, JPEG segments and fill bytes, ID3v2 tags of every version, and the shortest MP3."
+    },
+    {
+      "path": "packages/valid-minimal",
+      "verdict": "valid",
+      "about": "A manifest and one material."
+    },
+    {
+      "path": "packages/valid-no-images",
+      "verdict": "valid",
+      "about": "Text that looks like an image or HTML but that CommonMark does not parse as an image."
+    },
+    {
+      "path": "on-demand/valid-pkg-names",
+      "verdict": "valid",
+      "about": "Names and paths at the edges of the path rules."
+    },
+    {
+      "path": "packages/valid-spdx",
+      "verdict": "valid",
+      "about": "A license identifier that ends in -or-later."
+    },
+    {
+      "path": "generated/valid-zip-deflate.braivo",
+      "verdict": "valid",
+      "about": "Deflate entries, with fixed Huffman codes and with uncompressed blocks."
+    },
+    {
+      "path": "generated/valid-zip-descriptors.braivo",
+      "verdict": "valid",
+      "about": "Data descriptors with and without a signature."
+    },
+    {
+      "path": "generated/valid-zip-directory-entries.braivo",
+      "verdict": "valid",
+      "about": "Directory entries needing version 10 and 20."
+    },
+    {
+      "path": "generated/valid-zip-ignored-fields.braivo",
+      "verdict": "valid",
+      "about": "Timestamps, version made by, comments, attributes, and extra blocks that are ignored."
+    },
+    {
+      "path": "generated/valid-zip-order-and-flags.braivo",
+      "verdict": "valid",
+      "about": "Central headers in another order, and general purpose bits 1, 2, and 11."
+    },
+    {
+      "path": "generated/valid-zip-other-name.zip",
+      "verdict": "valid",
+      "about": "A name that does not end in .braivo, which ZIP-1 lets a validator warn about."
+    },
+    {
+      "path": "generated/valid-zip-stored.braivo",
+      "verdict": "valid",
+      "about": "Stored entries."
+    },
+    {
+      "path": "generated/zip-10-flag-clear.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-10", "ZIP-4"],
+      "about": "A data descriptor although bit 3 is clear."
+    },
+    {
+      "path": "generated/zip-10-length.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-10", "ZIP-4"],
+      "about": "A data descriptor of 20 bytes."
+    },
+    {
+      "path": "generated/zip-10-local-values.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-10"],
+      "about": "A local size despite bit 3."
+    },
+    {
+      "path": "generated/zip-10-missing.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-10", "ZIP-4"],
+      "about": "Bit 3 and no data descriptor."
+    },
+    {
+      "path": "generated/zip-10-no-signature.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-10", "ZIP-4"],
+      "about": "16 bytes that do not begin with the signature."
+    },
+    {
+      "path": "generated/zip-10-values.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-10"],
+      "about": "A data descriptor with another CRC-32."
+    },
+    {
+      "path": "generated/zip-11-overrun.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-11"],
+      "about": "A block longer than its extra field."
+    },
+    {
+      "path": "generated/zip-11-truncated.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-11"],
+      "about": "An extra field of 3 bytes."
+    },
+    {
+      "path": "generated/zip-11-unicode-path.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-11"],
+      "about": "A Unicode Path block."
+    },
+    {
+      "path": "generated/zip-13-data.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-13"],
+      "about": "A directory entry with data."
+    },
+    {
+      "path": "generated/zip-13-deflated.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-13"],
+      "about": "A Deflate directory entry."
+    },
+    {
+      "path": "generated/zip-14-directory-as-file.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-14"],
+      "about": "A directory with the type of a file."
+    },
+    {
+      "path": "generated/zip-14-file-as-directory.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-14"],
+      "about": "A file with the type of a directory."
+    },
+    {
+      "path": "generated/zip-14-symbolic-link.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-14"],
+      "about": "A symbolic link."
+    },
+    {
+      "path": "generated/zip-15-asset-crc.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "A wrong CRC-32 of an asset."
+    },
+    {
+      "path": "generated/zip-15-bomb.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "2 MiB of data declared as 10 bytes: decompression stops early (ZIP-16)."
+    },
+    {
+      "path": "generated/zip-15-bytes-after-stream.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "A byte after the Deflate stream."
+    },
+    {
+      "path": "generated/zip-15-content-crc.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "A wrong CRC-32 of the content document."
+    },
+    {
+      "path": "generated/zip-15-empty-stream.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "A Deflate entry without data."
+    },
+    {
+      "path": "generated/zip-15-longer.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "Data longer than declared."
+    },
+    {
+      "path": "generated/zip-15-manifest-crc.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "A wrong CRC-32 of the manifest."
+    },
+    {
+      "path": "generated/zip-15-manifest-longer.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "A manifest of over 1 MiB declared as 100 bytes."
+    },
+    {
+      "path": "generated/zip-15-manifest-shorter.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "A manifest declared as over 1 MiB that holds far less: the limit applies to its bytes."
+    },
+    {
+      "path": "generated/zip-15-not-deflate.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "Data that is no Deflate stream."
+    },
+    {
+      "path": "generated/zip-15-second-stream.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "A second Deflate stream after the first."
+    },
+    {
+      "path": "generated/zip-15-shorter.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "Data shorter than declared."
+    },
+    {
+      "path": "generated/zip-15-truncated-stream.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15"],
+      "about": "A truncated Deflate stream."
+    },
+    {
+      "path": "generated/zip-15-undeclared-too.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-15", "PKG-3"],
+      "about": "The data of an undeclared file is checked too."
+    },
+    {
+      "path": "generated/zip-2-end-disk.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-2"],
+      "about": "A disk number in the end record."
+    },
+    {
+      "path": "generated/zip-2-entry-disk.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-2"],
+      "about": "A disk number in a central header."
+    },
+    {
+      "path": "generated/zip-3-comment.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-3"],
+      "about": "An archive comment."
+    },
+    {
+      "path": "generated/zip-3-not-zip.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-3"],
+      "about": "A text file."
+    },
+    {
+      "path": "generated/zip-3-too-short.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-3"],
+      "about": "Four bytes."
+    },
+    {
+      "path": "generated/zip-3-trailing-byte.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-3"],
+      "about": "A byte after the end record."
+    },
+    {
+      "path": "generated/zip-4-before-end-record.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-4"],
+      "about": "Bytes before the end record."
+    },
+    {
+      "path": "generated/zip-4-count.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-4"],
+      "about": "Entry counts above the number of headers."
+    },
+    {
+      "path": "generated/zip-4-counts-differ.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-4"],
+      "about": "The two entry counts differ."
+    },
+    {
+      "path": "generated/zip-4-directory-size.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-4"],
+      "about": "A wrong central directory size."
+    },
+    {
+      "path": "generated/zip-4-gap.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-4"],
+      "about": "Bytes between a record and the central directory."
+    },
+    {
+      "path": "generated/zip-4-hidden-record.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-4"],
+      "about": "A local record the central directory does not list."
+    },
+    {
+      "path": "generated/zip-4-not-a-record.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-4"],
+      "about": "An offset at which no record starts."
+    },
+    {
+      "path": "generated/zip-4-prefix.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-4"],
+      "about": "Bytes before the first record."
+    },
+    {
+      "path": "generated/zip-4-same-offset.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-4", "ZIP-9"],
+      "about": "Two headers give one offset."
+    },
+    {
+      "path": "generated/zip-5-entry-count.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-5", "ZIP-4"],
+      "about": "An entry count with all bits set."
+    },
+    {
+      "path": "generated/zip-5-extra-field.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-5"],
+      "about": "A ZIP64 extra field."
+    },
+    {
+      "path": "generated/zip-5-local-extra-field.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-5"],
+      "about": "A ZIP64 extra field in a local header."
+    },
+    {
+      "path": "generated/zip-5-locator.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-5", "ZIP-4"],
+      "about": "A ZIP64 end of central directory locator."
+    },
+    {
+      "path": "generated/zip-5-size.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-5"],
+      "about": "A size with all bits set."
+    },
+    {
+      "path": "generated/zip-6-method.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-6"],
+      "about": "Compression method 12."
+    },
+    {
+      "path": "generated/zip-6-stored-sizes.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-6"],
+      "about": "A Stored entry whose sizes differ."
+    },
+    {
+      "path": "generated/zip-7-encrypted.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-7"],
+      "about": "The encryption bit."
+    },
+    {
+      "path": "generated/zip-7-strong-encryption.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-7"],
+      "about": "The strong encryption bit."
+    },
+    {
+      "path": "generated/zip-8-deflate-10.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-8"],
+      "about": "A Deflate entry that needs version 10."
+    },
+    {
+      "path": "generated/zip-8-directory-45.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-8"],
+      "about": "A directory entry that needs version 45."
+    },
+    {
+      "path": "generated/zip-8-headers-differ.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-8"],
+      "about": "The two headers need different versions."
+    },
+    {
+      "path": "generated/zip-8-stored-45.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-8"],
+      "about": "A Stored entry that needs version 45."
+    },
+    {
+      "path": "generated/zip-9-crc.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-9"],
+      "about": "The local header has another CRC-32."
+    },
+    {
+      "path": "generated/zip-9-flags.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-9"],
+      "about": "The local header has other flags."
+    },
+    {
+      "path": "generated/zip-9-method.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-9"],
+      "about": "The local header has another method."
+    },
+    {
+      "path": "generated/zip-9-name.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-9"],
+      "about": "The local header has another name."
+    },
+    {
+      "path": "generated/zip-9-size.braivo",
+      "verdict": "invalid",
+      "requirements": ["ZIP-9"],
+      "about": "The local header has another size."
+    }
+  ],
+  "untested": [
+    {
+      "requirement": "ACT-2",
+      "reason": "Behavior of an implementation that matches responses; a validator receives none."
+    },
+    {
+      "requirement": "ACT-6",
+      "reason": "A recommendation, which never affects validity."
+    },
+    {
+      "requirement": "ACT-13",
+      "reason": "A recommendation, which never affects validity."
+    },
+    {
+      "requirement": "CNF-1",
+      "reason": "A producer's conduct, which a package does not show."
+    },
+    {
+      "requirement": "CNF-2",
+      "reason": "An order of checks, seen in the verdicts of packages with faults in several stages.",
+      "exercisedBy": [
+        "generated/stage-1-before-version.braivo",
+        "generated/stage-2-before-version.braivo",
+        "generated/unsupported-version-bad-crc.braivo",
+        "generated/lim-3-declared.braivo",
+        "packages/stage-3-before-content",
+        "generated/stage-4-size-before-data.braivo",
+        "generated/zip-15-manifest-shorter.braivo"
+      ]
+    },
+    {
+      "requirement": "CNF-3",
+      "reason": "The form of a validator's report; every case checks the verdict and the identifiers."
+    },
+    {
+      "requirement": "CNF-4",
+      "reason": "The form of a validator's report; every case checks the verdict and the identifiers."
+    },
+    {
+      "requirement": "CNF-5",
+      "reason": "The form of a validator's report; every case checks the verdict and the identifiers."
+    },
+    {
+      "requirement": "CNF-6",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "CNF-7",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "CNF-8",
+      "reason": "Depends on limits of an implementation's own."
+    },
+    {
+      "requirement": "CNF-9",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "CNF-10",
+      "reason": "A reader's behavior.",
+      "exercisedBy": ["packages/act-1-unknown-type", "packages/cnt-5-unknown-type-no-prompt"]
+    },
+    {
+      "requirement": "CNT-8",
+      "reason": "A recommendation, which never affects validity."
+    },
+    {
+      "requirement": "EXT-3",
+      "reason": "A permission validators must not exceed.",
+      "exercisedBy": ["packages/valid-extensions"]
+    },
+    {
+      "requirement": "EXT-4",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "EXT-5",
+      "reason": "A permission validators must not exceed.",
+      "exercisedBy": ["packages/valid-extensions"]
+    },
+    {
+      "requirement": "EXT-6",
+      "reason": "A recommendation, which never affects validity."
+    },
+    {
+      "requirement": "LANG-2",
+      "reason": "How language tags are compared and inherited, which no validity rule depends on.",
+      "exercisedBy": ["packages/lang-1-repeated-variant-case"]
+    },
+    {
+      "requirement": "LANG-3",
+      "reason": "How language tags are compared and inherited, which no validity rule depends on.",
+      "exercisedBy": ["packages/lang-1-repeated-variant-case"]
+    },
+    {
+      "requirement": "MAN-9",
+      "reason": "A recommendation, which never affects validity."
+    },
+    {
+      "requirement": "MAN-10",
+      "reason": "A producer's conduct, which a package does not show."
+    },
+    {
+      "requirement": "MAN-12",
+      "reason": "A producer's conduct, which a package does not show."
+    },
+    {
+      "requirement": "MED-11",
+      "reason": "A recommendation, which never affects validity."
+    },
+    {
+      "requirement": "MED-12",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "MED-13",
+      "reason": "A recommendation, which never affects validity.",
+      "exercisedBy": ["generated/valid-media"]
+    },
+    {
+      "requirement": "PKG-9",
+      "reason": "How paths are compared; a violation is reported as a broken reference.",
+      "exercisedBy": ["generated/med-7-other-case", "generated/med-7-other-spelling"]
+    },
+    {
+      "requirement": "PKG-11",
+      "reason": "How a directory is read; the cases show only that links and pipes are reported.",
+      "exercisedBy": [
+        "on-demand/pkg-10-linked-content",
+        "on-demand/pkg-10-linked-directory",
+        "on-demand/pkg-10-named-pipe"
+      ]
+    },
+    {
+      "requirement": "PKG-12",
+      "reason": "Recommendations about listing a directory and about one that changes, which no fixed case can do."
+    },
+    {
+      "requirement": "PKG-13",
+      "reason": "How data is read; a violation is reported as LIM-2 to LIM-5 or ZIP-15.",
+      "exercisedBy": [
+        "generated/zip-15-bomb.braivo",
+        "generated/zip-15-manifest-longer.braivo",
+        "generated/lim-2-archive.braivo"
+      ]
+    },
+    {
+      "requirement": "SEC-1",
+      "reason": "The absence of behavior, which no verdict shows."
+    },
+    {
+      "requirement": "SEC-2",
+      "reason": "The absence of behavior, which no verdict shows."
+    },
+    {
+      "requirement": "SEC-3",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "TXT-1",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "TXT-5",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "TXT-6",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "TXT-8",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "TXT-9",
+      "reason": "A recommendation, which never affects validity."
+    },
+    {
+      "requirement": "TXT-10",
+      "reason": "A reader's behavior."
+    },
+    {
+      "requirement": "VER-1",
+      "reason": "Behavior shown by the unsupported cases.",
+      "exercisedBy": [
+        "packages/unsupported-version-0-1-1",
+        "packages/unsupported-version-other-faults"
+      ]
+    },
+    {
+      "requirement": "VER-2",
+      "reason": "Behavior shown by the unsupported cases.",
+      "exercisedBy": [
+        "packages/unsupported-version-0-1-1",
+        "packages/unsupported-version-other-faults"
+      ]
+    },
+    {
+      "requirement": "VER-3",
+      "reason": "A package cannot supply rules, so no verdict shows where they came from.",
+      "exercisedBy": ["packages/json-7-content-member"]
+    },
+    {
+      "requirement": "ZIP-1",
+      "reason": "A recommendation, which never affects validity.",
+      "exercisedBy": ["generated/valid-zip-other-name.zip"]
+    },
+    {
+      "requirement": "ZIP-16",
+      "reason": "How data is read; a violation is reported as LIM-2 to LIM-5 or ZIP-15.",
+      "exercisedBy": [
+        "generated/zip-15-bomb.braivo",
+        "generated/zip-15-manifest-longer.braivo",
+        "generated/lim-2-archive.braivo"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "index",
+    "---Introduction---",
+    "motivation",
+    "design",
+    "quick-start",
+    "---Specification---",
+    "terminology",
+    "package",
+    "archive",
+    "manifest",
+    "content-model",
+    "activities",
+    "media",
+    "text",
+    "extensions",
+    "versioning",
+    "conformance",
+    "security",
+    "---Resources---",
+    "schemas",
+    "examples",
+    "validator",
+    "history"
+  ]
+}

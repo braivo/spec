@@ -1,0 +1,11 @@
+{
+  "materials": [
+    {
+      "id": "caffè",
+      "body": {
+        "text": "A material."
+      }
+    }
+  ],
+  "activities": []
+}

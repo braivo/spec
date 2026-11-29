@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://braivo.org/schema/0.1/manifest.json",
+  "title": "Braivo Learning Format 0.1: manifest.json",
+  "type": "object",
+  "required": ["formatVersion", "id", "title", "language"],
+  "additionalProperties": false,
+  "properties": {
+    "formatVersion": { "const": "0.1" },
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}(?![\\s\\S])"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "not": { "pattern": "[\\u0000-\\u001F\\u007F-\\u009F]" }
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "not": { "pattern": "[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]" }
+    },
+    "language": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9]{1,8}(-[A-Za-z0-9]{1,8})*(?![\\s\\S])"
+    },
+    "license": {
+      "$comment": "Membership in SPDX License List 3.29.0 is checked outside this schema.",
+      "type": "string",
+      "pattern": "^(?!LicenseRef-)[A-Za-z0-9.+-]+(?![\\s\\S])"
+    },
+    "attribution": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20000,
+      "not": { "pattern": "[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]" }
+    },
+    "assets": {
+      "type": "object",
+      "propertyNames": {
+        "maxLength": 200,
+        "pattern": "^assets(/[a-z0-9]([a-z0-9._-]{0,62}[a-z0-9_-])?){1,7}(?![\\s\\S])"
+      },
+      "additionalProperties": false,
+      "patternProperties": {
+        "\\.png(?![\\s\\S])": { "const": "image/png" },
+        "\\.jpg(?![\\s\\S])": { "const": "image/jpeg" },
+        "\\.mp3(?![\\s\\S])": { "const": "audio/mpeg" }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "maxLength": 200,
+        "pattern": "^https://[a-z0-9]([a-z0-9.-]*[a-z0-9])?(/[A-Za-z0-9._~-]+)*/[1-9][0-9]*(?![\\s\\S])"
+      },
+      "additionalProperties": { "type": "object" }
+    }
+  }
+}

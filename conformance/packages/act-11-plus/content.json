@@ -1,0 +1,23 @@
+{
+  "materials": [
+    {
+      "id": "m",
+      "body": {
+        "text": "A material."
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "q",
+      "type": "number",
+      "prompt": {
+        "text": "Say one."
+      },
+      "answer": {
+        "min": "+1",
+        "max": "+1"
+      }
+    }
+  ]
+}

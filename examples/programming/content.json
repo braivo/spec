@@ -1,0 +1,54 @@
+{
+  "materials": [
+    {
+      "id": "booleans",
+      "body": {
+        "text": "Python has two boolean values, `True` and `False`. Names are case-sensitive.\n\n```python\n>>> 3 > 2\nTrue\n>>> 3 == 2\nFalse\n```"
+      },
+      "tags": ["values"]
+    },
+    {
+      "id": "indentation",
+      "body": {
+        "text": "Indentation groups the statements that belong to a block.\n\n```python\nif ready:\n    start()\n    report()\n```"
+      },
+      "tags": ["syntax"]
+    }
+  ],
+  "activities": [
+    {
+      "id": "comparison-result",
+      "type": "text",
+      "prompt": {
+        "text": "What does the Python interpreter print for this expression?\n\n```python\n>>> 10 >= 10\n```"
+      },
+      "answers": ["True"],
+      "explanation": { "text": "`>=` includes equality. The value is `True`, not `true`." },
+      "materials": ["booleans"],
+      "tags": ["values"]
+    },
+    {
+      "id": "define-keyword",
+      "type": "text",
+      "prompt": { "text": "Which keyword starts a function definition?" },
+      "answers": ["def"],
+      "explanation": { "text": "`def name(parameters):` defines a function." },
+      "tags": ["syntax"]
+    },
+    {
+      "id": "implicit-return",
+      "type": "choice",
+      "prompt": {
+        "text": "What does this program print?\n\n```python\ndef greet():\n    pass\n\nprint(greet())\n```"
+      },
+      "options": [
+        { "id": "none", "label": { "text": "`None`" } },
+        { "id": "empty", "label": { "text": "An empty line" } },
+        { "id": "error", "label": { "text": "An error message" } }
+      ],
+      "answer": "none",
+      "explanation": { "text": "A function that ends without `return` returns `None`." },
+      "tags": ["functions"]
+    }
+  ]
+}

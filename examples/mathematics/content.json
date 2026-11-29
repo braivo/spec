@@ -1,0 +1,57 @@
+{
+  "materials": [
+    {
+      "id": "circle",
+      "body": {
+        "text": "The circumference of a circle is 2 times π times its radius r:\n\n```math\nC = 2 \\pi r\n```\n\nIts area is π times r squared:\n\n```math\nA = \\pi r^2\n```\n\nThe number π is the ratio of a circle's circumference to its diameter, about 3.14159."
+      },
+      "tags": ["geometry"]
+    }
+  ],
+  "activities": [
+    {
+      "id": "approximate-pi",
+      "type": "number",
+      "prompt": { "text": "Approximate π: give a number within 0.001 of 3.1416." },
+      "answer": { "min": "3.1406", "max": "3.1426" },
+      "explanation": { "text": "π = 3.14159…, so values such as 3.141 and 3.142 are accepted." },
+      "materials": ["circle"],
+      "tags": ["geometry"]
+    },
+    {
+      "id": "circumference",
+      "type": "number",
+      "prompt": {
+        "text": "A circle has a radius of 5 cm. Using π = 3.14, what is its circumference in centimetres?"
+      },
+      "answer": { "min": "31.4", "max": "31.4" },
+      "explanation": { "text": "2 × 3.14 × 5 = 31.4." },
+      "materials": ["circle"],
+      "tags": ["geometry"]
+    },
+    {
+      "id": "double-radius",
+      "type": "choice",
+      "prompt": { "text": "The radius of a circle doubles. By what factor does its area grow?" },
+      "options": [
+        { "id": "two", "label": { "text": "2" } },
+        { "id": "four", "label": { "text": "4" } },
+        { "id": "pi", "label": { "text": "π" } }
+      ],
+      "answer": "four",
+      "explanation": { "text": "The area depends on r², and (2r)² = 4r²." },
+      "materials": ["circle"],
+      "tags": ["geometry"]
+    },
+    {
+      "id": "solve-linear",
+      "type": "number",
+      "prompt": {
+        "text": "Solve for x: three times x, plus 10, equals 1.\n\n```math\n3x + 10 = 1\n```"
+      },
+      "answer": { "min": "-3", "max": "-3" },
+      "explanation": { "text": "3x = 1 − 10 = −9, so x = −3." },
+      "tags": ["algebra"]
+    }
+  ]
+}

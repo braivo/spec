@@ -1,0 +1,16 @@
+{
+  "materials": [
+    {
+      "id": "m",
+      "body": {
+        "text": "A material."
+      },
+      "attachments": [
+        {
+          "asset": "assets/a.png"
+        }
+      ]
+    }
+  ],
+  "activities": []
+}

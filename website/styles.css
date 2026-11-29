@@ -1,0 +1,130 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/lib/default-colors.css";
+@import "fumadocs-ui/css/preset.css";
+
+/*
+ * The site's colors and fonts, defined here only: light values at the root, dark
+ * ones under the `.dark` class Fumadocs sets on <html>, so that portals such as
+ * search follow too. `fd-primary` is the brand color and `fd-accent` the soft
+ * hover surface. `bv-*` names the roles Fumadocs has none for.
+ */
+@theme static {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-fd-background: #f7f7f5;
+  --color-fd-foreground: #111113;
+  --color-fd-card: #ffffff;
+  --color-fd-muted: #efefec;
+  --color-fd-muted-foreground: #45454d;
+  --color-fd-border: #e3e3df;
+  --color-fd-primary: #3b4ce3;
+  --color-fd-primary-foreground: var(--color-fd-card);
+  --color-fd-success: #1f7a4d;
+  --color-fd-error: #b42318;
+
+  --color-bv-line-strong: #c4c4bf;
+  /* Outlines of controls and diagram connectors: at least 3:1 on surfaces. */
+  --color-bv-wire: #85858d;
+  --color-bv-subtle: #5c5c64;
+  --color-bv-primary-soft: #edeffd;
+  --color-bv-primary-line: #b9c0f6;
+  --color-bv-code-number: #9a3412;
+  --color-bv-code-punctuation: #6b6b74;
+}
+
+.dark {
+  --color-fd-background: #0c0c0e;
+  --color-fd-foreground: #ededf0;
+  --color-fd-card: #151518;
+  --color-fd-muted: #1c1c20;
+  --color-fd-muted-foreground: #b6b6c0;
+  --color-fd-border: #27272d;
+  --color-fd-primary: #8e98ff;
+  --color-fd-primary-foreground: var(--color-fd-background);
+  --color-fd-success: #5ccb91;
+  --color-fd-error: #ff8a80;
+
+  --color-bv-line-strong: #3e3e47;
+  --color-bv-wire: #73737e;
+  --color-bv-subtle: #9c9ca7;
+  --color-bv-primary-soft: #1a1d3a;
+  --color-bv-primary-line: #3f4790;
+  --color-bv-code-number: #f2a36b;
+  --color-bv-code-punctuation: #8e8e99;
+}
+
+/*
+ * Roles that share a color in both themes. On <html>, where they follow its
+ * theme, and after the palettes, to override the dark values of Fumadocs.
+ */
+:root {
+  --color-fd-card-foreground: var(--color-fd-foreground);
+  --color-fd-popover: var(--color-fd-card);
+  --color-fd-popover-foreground: var(--color-fd-foreground);
+  --color-fd-secondary: var(--color-fd-muted);
+  --color-fd-secondary-foreground: var(--color-fd-foreground);
+  --color-fd-accent: var(--color-fd-muted);
+  --color-fd-accent-foreground: var(--color-fd-foreground);
+  --color-fd-ring: var(--color-fd-primary);
+}
+
+/* Selected states that the soft accent alone shows below 3:1. */
+[data-theme-toggle] > .bg-fd-accent,
+#fd-search-list [role="option"][aria-selected="true"] {
+  outline: 2px solid var(--color-fd-ring);
+  outline-offset: -2px;
+}
+
+/*
+ * Headings come from Astro too, without Fumadocs' component: keep a linked one
+ * clear of the sticky headers.
+ */
+.prose :is(h2, h3, h4, h5, h6) {
+  scroll-margin-top: 7rem;
+}
+
+/*
+ * Code blocks come from Astro's highlighter, without Fumadocs' component: frame
+ * them, undo the inline-code style, and pick each token's color for the theme.
+ */
+.prose pre.astro-code {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--color-fd-border);
+  border-radius: 0.75rem;
+  background-color: var(--color-fd-card);
+  font-size: 0.875em;
+}
+.prose pre.astro-code code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+.prose .astro-code span {
+  color: var(--shiki-light);
+}
+.dark .prose .astro-code span {
+  color: var(--shiki-dark);
+}
+
+/*
+ * The shell animates menus, dialogs, and theme changes (a view transition).
+ * Durations stay above zero, as components wait for `animationend` to unmount.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

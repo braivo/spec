@@ -1,0 +1,27 @@
+---
+import { Home } from "../components/home";
+import Audiences from "../components/home/Audiences.astro";
+import Contribute from "../components/home/Contribute.astro";
+import Example from "../components/home/Example.astro";
+import Footer from "../components/home/Footer.astro";
+import Hero from "../components/home/Hero.astro";
+import Interchange from "../components/home/Interchange.astro";
+import Principles from "../components/home/Principles.astro";
+import Layout from "../layouts/Layout.astro";
+import { DESCRIPTION } from "../lib/site";
+import "../home.css";
+---
+
+<Layout description={DESCRIPTION} path="/">
+  <Home client:load pathname="/">
+    <div class="rail">
+      <Hero />
+      <Interchange />
+      <Principles />
+      <Example />
+      <Audiences />
+      <Contribute />
+    </div>
+  </Home>
+  <Footer slot="footer" />
+</Layout>

@@ -1,0 +1,791 @@
+---
+import { Code } from "astro:components";
+import { getEntry } from "astro:content";
+import type { ComponentProps } from "astro/types";
+
+import { codeTheme } from "../../lib/code-theme";
+import { readExample, type Marker } from "../../lib/example";
+import { EXAMPLES_PATH, QUICK_START_PATH } from "../../lib/site";
+
+const quickStart = await getEntry("pages", "quick-start.md");
+const { source, material, prompt, answers, markers } = readExample(quickStart?.body ?? "");
+const answer = answers.join(", ");
+
+const files = [
+  ["manifest.json", "Identity, title, and language. A license and a media list are optional."],
+  ["content.json", "Materials to read and activities to answer."],
+  ["assets/", "Images and audio, present only when needed."],
+  [".braivo", "The package as one ZIP file, under the recommended suffix."],
+];
+
+const modes = [
+  ["quiz", "Quiz"],
+  ["card", "Flashcard"],
+  ["guide", "Study guide"],
+];
+
+const marker = (key: Marker) => ({
+  type: "element" as const,
+  tagName: "span",
+  properties: { className: ["key"] },
+  children: [{ type: "text" as const, value: key }],
+});
+
+// Gives every line a gutter, which holds the marker on the lines the preview uses.
+type Transformer = NonNullable<ComponentProps<typeof Code>["transformers"]>[number];
+const gutter: Transformer = {
+  line(node, line) {
+    const key = markers.get(line);
+    if (key) this.addClassToHast(node, "marked");
+    node.children.unshift({
+      type: "element",
+      tagName: "span",
+      properties: { className: ["gutter"], ariaHidden: "true" },
+      children: key ? [marker(key)] : [],
+    });
+  },
+};
+---
+
+<section class="section" aria-labelledby="example-title">
+  <div class="section-head">
+    <h2 id="example-title">From structured content to learning.</h2>
+    <p>The format describes the content, not its presentation. Each application decides how to show it.</p>
+  </div>
+  <ul class="files">
+    {
+      files.map(([name, text]) => (
+        <li>
+          <code>{name}</code>
+          <p>{text}</p>
+        </li>
+      ))
+    }
+  </ul>
+
+  {/* Static HTML that the script below enhances: its controls stay hidden until they work. */}
+  <div class="demo" data-source={source} data-answers={JSON.stringify(answers)}>
+    <div class="views segmented" role="group" aria-label="Show" hidden>
+      <button type="button" data-view="preview" aria-pressed="true">Preview</button>
+      <button type="button" data-view="source" aria-pressed="false">Source</button>
+    </div>
+    <div class="split">
+      <div class="panel source">
+        <div class="bar">
+          <code>content.json</code>
+          <button class="copy" type="button" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+              <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+            </svg>
+            <span class="copy-label">Copy</span>
+            <span class="sr-only">content.json</span>
+          </button>
+          <span class="copy-status sr-only" role="status"></span>
+        </div>
+        <Code
+          code={source}
+          lang="json"
+          theme={codeTheme}
+          transformers={[gutter]}
+          role="region"
+          aria-label="content.json, from the Quick start"
+        />
+      </div>
+
+      <div class="bridge" aria-hidden="true">
+        <i></i>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        <i></i>
+      </div>
+
+      <div class="panel preview">
+        <div class="bar">
+          <span class="no-script">Quiz</span>
+          <div class="tabs segmented" role="tablist" aria-label="Presentation" hidden>
+            {
+              modes.map(([id, name], index) => (
+                <button
+                  id={`tab-${id}`}
+                  type="button"
+                  role="tab"
+                  aria-controls={`panel-${id}`}
+                  aria-selected={index === 0 ? "true" : "false"}
+                  tabindex={index === 0 ? 0 : -1}
+                >
+                  {name}
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div id="panel-quiz" class="mode">
+          <div class="part">
+            <span class="key" aria-hidden="true">B</span>
+            <div>
+              <p class="question"><label for="answer" set:html={prompt} /></p>
+              <form hidden>
+                <input
+                  id="answer"
+                  type="text"
+                  required
+                  autocomplete="off"
+                  autocapitalize="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  placeholder="Type your answer"
+                  aria-describedby="feedback"
+                />
+                <button class="btn btn-secondary" type="submit">Check</button>
+              </form>
+            </div>
+          </div>
+          <div class="part">
+            <span class="key" aria-hidden="true">C</span>
+            <div class="verdict">
+              {/* Text only, so that the live region announces just the verdict. */}
+              <p id="feedback" role="status">Accepted answers come from “answers”.</p>
+              <button class="retry" type="button" hidden>Try again</button>
+            </div>
+          </div>
+          <div class="part">
+            <span class="key" aria-hidden="true">A</span>
+            <div>
+              <p class="label">From the material</p>
+              <p class="material" set:html={material} />
+            </div>
+          </div>
+        </div>
+
+        <div id="panel-card" class="mode" hidden>
+          <button class="card" type="button">
+            <span class="front">
+              <span class="label"><span class="key" aria-hidden="true">B</span>Question</span>
+              <span class="big" set:html={prompt} />
+              <span class="flip">Show answer</span>
+            </span>
+            <span class="back" hidden>
+              <span class="label"><span class="key" aria-hidden="true">C</span>Answer</span>
+              <span class="big">{answer}</span>
+              <span class="label"
+                ><span class="key" aria-hidden="true">A</span><span set:html={material} /></span
+              >
+              <span class="flip">Show question</span>
+            </span>
+          </button>
+          <p class="card-status sr-only" role="status"></p>
+        </div>
+
+        <div id="panel-guide" class="mode" hidden>
+          <div class="part">
+            <span class="key" aria-hidden="true">A</span>
+            <div>
+              <p class="label">Material</p>
+              <p class="material" set:html={material} />
+            </div>
+          </div>
+          <details>
+            <summary>
+              <span class="key" aria-hidden="true">B</span>
+              <span>Check yourself: <span set:html={prompt} /></span>
+            </summary>
+            <p class="part"><span class="key" aria-hidden="true">C</span><span>{answer}</span></p>
+          </details>
+        </div>
+
+        <p class="note">Possible presentations of the same content.json. Applications choose their own.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="more">
+    <a class="link" href={QUICK_START_PATH}>Build this package in the Quick start</a>
+    <a class="link" href={EXAMPLES_PATH}>Browse example packages</a>
+  </p>
+</section>
+
+<script>
+  import { matchesText } from "../../lib/answer";
+
+  const demo = document.querySelector<HTMLElement>(".demo")!;
+  const find = <T extends Element = HTMLElement>(selector: string) =>
+    demo.querySelector<T & HTMLElement>(selector)!;
+  const all = (selector: string) => [...demo.querySelectorAll<HTMLElement>(selector)];
+  const reveal = (selector: string) => (find(selector).hidden = false);
+
+  // Source or preview, one at a time on narrow screens.
+  const views = all("[data-view]");
+  const show = (view: string) => {
+    demo.dataset["shows"] = view;
+    for (const button of views)
+      button.setAttribute("aria-pressed", String(button.dataset["view"] === view));
+  };
+  for (const button of views) button.addEventListener("click", () => show(button.dataset["view"]!));
+  show("preview");
+  // Both panels show on wide screens: remember the one in use, so that narrowing keeps it.
+  for (const view of ["preview", "source"])
+    find(`.${view}`).addEventListener("focusin", () => show(view));
+  reveal(".views");
+
+  const copy = find(".copy");
+  let reset: ReturnType<typeof setTimeout>;
+  copy.addEventListener("click", async () => {
+    let result = "Copied";
+    try {
+      await navigator.clipboard.writeText(demo.dataset["source"]!);
+    } catch {
+      result = "Copy failed";
+    }
+    find(".copy-label").textContent = result;
+    find(".copy-status").textContent = result;
+    clearTimeout(reset);
+    reset = setTimeout(() => {
+      find(".copy-label").textContent = "Copy";
+      find(".copy-status").textContent = "";
+    }, 2000);
+  });
+  copy.hidden = false;
+
+  const tabs = all("[role=tab]");
+  const panels = tabs.map((tab) => find(`#${tab.getAttribute("aria-controls")}`));
+  const select = (index: number) => {
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i]!.hidden = i !== index;
+    });
+  };
+  tabs.forEach((tab, index) => {
+    panels[index]!.setAttribute("role", "tabpanel");
+    panels[index]!.setAttribute("aria-labelledby", tab.id);
+    tab.addEventListener("click", () => select(index));
+    tab.addEventListener("keydown", (event) => {
+      const last = tabs.length - 1;
+      const next = {
+        ArrowRight: index === last ? 0 : index + 1,
+        ArrowLeft: index === 0 ? last : index - 1,
+        Home: 0,
+        End: last,
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      tabs[next]!.focus();
+    });
+  });
+  find(".no-script").hidden = true;
+  reveal(".tabs");
+
+  const answers: string[] = JSON.parse(demo.dataset["answers"]!);
+  const form = find<HTMLFormElement>("form");
+  const input = find<HTMLInputElement>("input");
+  const feedback = find("#feedback");
+  const retry = find(".retry");
+  const initial = feedback.textContent;
+  const clear = () => {
+    delete feedback.dataset["result"];
+    feedback.textContent = initial;
+    retry.hidden = true;
+  };
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const matched = matchesText(input.value, answers);
+    feedback.dataset["result"] = matched ? "match" : "mismatch";
+    feedback.textContent = matched
+      ? `Correct: “${input.value}” is an accepted answer.`
+      : "Not an accepted answer. Text answers match exactly, so case and accents count.";
+    retry.hidden = false;
+  });
+  input.addEventListener("input", () => feedback.dataset["result"] && clear());
+  retry.addEventListener("click", () => {
+    input.value = "";
+    clear();
+    input.focus();
+  });
+  form.hidden = false;
+
+  const card = find(".card");
+  const back = find(".back");
+  card.addEventListener("click", () => {
+    const flipped = back.hidden;
+    back.hidden = !flipped;
+    find(".front").hidden = flipped;
+    // The focused button's new name is not announced by itself.
+    const side = flipped ? "back" : "front";
+    const text = find(`.${side} .big`).textContent;
+    find(".card-status").textContent = `${flipped ? "Answer" : "Question"}: ${text}`;
+  });
+</script>
+
+<style>
+  .files {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin-top: var(--head-space);
+  }
+  .files li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-fd-border);
+  }
+  code {
+    color: var(--color-fd-foreground);
+    font-size: 14px;
+  }
+  .files p {
+    color: var(--color-fd-muted-foreground);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 55fr) 48px minmax(0, 45fr);
+    align-items: start;
+    margin-top: 32px;
+  }
+  .panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-fd-border);
+    border-radius: 12px;
+    background: var(--color-fd-card);
+  }
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px 12px;
+    min-height: 53px;
+    padding: 4px 8px 4px 16px;
+    border-bottom: 1px solid var(--color-fd-border);
+    color: var(--color-fd-muted-foreground);
+    font-size: 15px;
+  }
+  .preview .bar {
+    padding-left: 8px;
+  }
+  .no-script {
+    padding-left: 8px;
+  }
+
+  .copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: var(--color-fd-muted-foreground);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .copy:hover {
+    background: var(--color-fd-muted);
+    color: var(--color-fd-foreground);
+  }
+  .copy svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+
+  /* The highlighted source. Its markup is the highlighter's, hence `:global`. */
+  .source :global(pre) {
+    overflow-x: auto;
+    padding: 14px 0 16px;
+    font-size: 13.5px;
+    line-height: 23px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-bv-line-strong) transparent;
+  }
+  /* Inside the panel, which would clip an outer ring. */
+  .source :global(pre:focus-visible) {
+    outline-offset: -2px;
+  }
+  /* A column of lines, which drops the newlines between them. */
+  .source :global(pre code) {
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    min-width: 100%;
+    font-size: inherit;
+    counter-reset: line;
+  }
+  .source :global(.line) {
+    padding-right: 16px;
+    counter-increment: line;
+  }
+  .source :global(.line::before) {
+    content: counter(line);
+    content: counter(line) / "";
+    display: inline-block;
+    width: 34px;
+    padding-right: 10px;
+    color: var(--color-bv-subtle);
+    text-align: right;
+    user-select: none;
+  }
+  .source :global(.gutter) {
+    display: inline-block;
+    width: 24px;
+    user-select: none;
+  }
+  .source :global(.marked) {
+    background: var(--color-bv-primary-soft);
+  }
+  .key,
+  .source :global(.key) {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-fd-primary);
+    color: var(--color-fd-primary-foreground);
+    font: 600 11px/1 var(--font-sans);
+    vertical-align: -3px;
+  }
+  /* Within the line's height, which a lowered marker would stretch. */
+  .source :global(.key) {
+    vertical-align: top;
+    margin-top: 2px;
+  }
+
+  .bridge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    gap: 8px;
+  }
+  .bridge i {
+    flex: 1;
+    width: 1px;
+    max-height: 64px;
+    background: var(--color-bv-wire);
+  }
+  .bridge svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--color-bv-wire);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .segmented {
+    display: inline-flex;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--color-bv-line-strong);
+    border-radius: 8px;
+    background: var(--color-fd-background);
+  }
+  .segmented button {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 6px;
+    color: var(--color-fd-muted-foreground);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .segmented button:is([aria-selected="true"], [aria-pressed="true"]) {
+    background: var(--color-fd-card);
+    box-shadow: 0 0 0 1px var(--color-bv-wire);
+    color: var(--color-fd-foreground);
+  }
+  .segmented button:focus-visible {
+    outline-offset: 1px;
+  }
+  /* Forced colors drop the shadow. A border, as the outline shows focus. */
+  @media (forced-colors: active) {
+    .segmented button:is([aria-selected="true"], [aria-pressed="true"]) {
+      border: 2px solid Highlight;
+    }
+  }
+  .views {
+    display: none;
+  }
+
+  .mode {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 24px 22px;
+  }
+  .part {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .part > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .part > .key {
+    margin-top: 4px;
+  }
+  .label {
+    color: var(--color-fd-muted-foreground);
+    font-size: 14px;
+  }
+  .material {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .question {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  input {
+    flex: 1 1 160px;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--color-bv-wire);
+    border-radius: 8px;
+    background: var(--color-fd-background);
+    font-size: 16px;
+  }
+  input::placeholder {
+    color: var(--color-bv-subtle);
+  }
+  .verdict {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 12px;
+    color: var(--color-fd-muted-foreground);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  #feedback[data-result="match"] {
+    color: var(--color-fd-success);
+  }
+  #feedback[data-result="match"]::before {
+    content: "✓ " / "";
+  }
+  #feedback[data-result="mismatch"] {
+    color: var(--color-fd-error);
+  }
+  #feedback[data-result="mismatch"]::before {
+    content: "✕ " / "";
+  }
+  .retry {
+    min-height: 24px;
+    color: var(--color-fd-primary);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .card {
+    display: flex;
+    width: 100%;
+    min-height: 168px;
+    padding: 22px;
+    border: 1px solid var(--color-bv-wire);
+    border-radius: 10px;
+    background: var(--color-fd-background);
+    text-align: left;
+    cursor: pointer;
+  }
+  .card:hover {
+    border-color: var(--color-fd-primary);
+  }
+  .front,
+  .back {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .card .label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card .label > span:not(.key) {
+    display: block;
+  }
+  .big {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+  .flip {
+    margin-top: auto;
+    color: var(--color-fd-primary);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  details {
+    padding-top: 6px;
+    border-top: 1px solid var(--color-fd-border);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    color: var(--color-fd-primary);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  /* The disclosure triangle, which a flex summary loses. */
+  summary::after {
+    content: "+" / "";
+    margin-left: auto;
+    font-size: 20px;
+  }
+  details[open] summary::after {
+    content: "−" / "";
+  }
+  details .part {
+    margin-top: 8px;
+  }
+  .note {
+    padding: 12px 16px;
+    border-top: 1px solid var(--color-fd-border);
+    color: var(--color-fd-muted-foreground);
+    font-size: 14px;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin-top: 24px;
+  }
+
+  /* The panels stack before the source would need to scroll. */
+  @container (max-width: 1180px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bridge {
+      height: 48px;
+    }
+    .bridge i {
+      display: none;
+    }
+    .bridge svg {
+      rotate: 90deg;
+    }
+  }
+  @container (max-width: 1060px) {
+    .files {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @container (max-width: 760px) {
+    .files {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
+    }
+    .files li {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 12px;
+      padding: 12px 0;
+    }
+    .files code {
+      flex: none;
+      width: 112px;
+    }
+    .views {
+      display: flex;
+      margin-top: 20px;
+    }
+    .views button {
+      flex: 1;
+    }
+    /* Without the script, which sets `data-shows`, both panels stay. */
+    .split {
+      row-gap: 12px;
+      margin-top: 12px;
+    }
+    .bridge,
+    .demo[data-shows="preview"] .source,
+    .demo[data-shows="source"] .preview {
+      display: none;
+    }
+    .segmented button,
+    .copy,
+    .retry,
+    summary {
+      height: auto;
+      min-height: 44px;
+    }
+    .retry {
+      min-width: 44px;
+    }
+    .tabs {
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .tabs button {
+      flex: auto;
+    }
+    .source :global(pre) {
+      font-size: 13px;
+      line-height: 21px;
+    }
+    .mode {
+      gap: 18px;
+      padding: 20px 16px 18px;
+    }
+    .question {
+      font-size: 18px;
+    }
+    .more {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      margin-top: 12px;
+    }
+    .more a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+  @container (max-width: 360px) {
+    .files code {
+      width: 102px;
+      font-size: 13px;
+    }
+    .segmented button {
+      padding: 0 8px;
+    }
+  }
+</style>

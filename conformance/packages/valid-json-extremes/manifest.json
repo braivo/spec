@@ -1,0 +1,15 @@
+{
+  "formatVersion": "0.1",
+  "id": "6f1c2a9e-4b7d-4c3a-8e15-9a2b0c4d5e6f",
+  "title": "A surrogate pair: 😀",
+  "language": "en",
+  "extensions": {
+    "https://example.com/limits/1": {
+      "depth": [[[[[[[[[[[[[[[[[[[[[[[[[[[[[0]]]]]]]]]]]]]]]]]]]]]]]]]]]]],
+      "numbers": [1.7976931348623157e308, -1e308, 1e-999, 12345678901234567890123, -0, 0.5E+2],
+      "__proto__": {},
+      "": "",
+      "same name in another object": { "": "" }
+    }
+  }
+}

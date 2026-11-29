@@ -1,0 +1,11 @@
+{
+  "formatVersion": "0.1",
+  "id": "0b0268fd-09b6-4699-a74e-3cce331feac6",
+  "title": "Italian vocabulary: first words",
+  "description": "A few everyday Italian words for English speakers.",
+  "language": "en",
+  "license": "CC0-1.0",
+  "assets": {
+    "assets/apple.png": "image/png"
+  }
+}

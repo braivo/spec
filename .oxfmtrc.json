@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "astro": false,
+  "ignorePatterns": [
+    "/content/",
+    "/schemas/",
+    "/examples/",
+    "/conformance/packages/",
+    "/conformance/generated/",
+    "/conformance/on-demand/",
+    "/conformance/README.md"
+  ]
+}

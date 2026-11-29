@@ -1,0 +1,20 @@
+{
+  "materials": [
+    {
+      "id": "m",
+      "body": {
+        "text": "A material."
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "q",
+      "type": "choice",
+      "prompt": {
+        "text": "Pick a."
+      },
+      "answer": "a"
+    }
+  ]
+}

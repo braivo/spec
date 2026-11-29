@@ -1,0 +1,71 @@
+{
+  "materials": [],
+  "activities": [
+    {
+      "id": "zero",
+      "type": "number",
+      "prompt": {
+        "text": "Say one."
+      },
+      "answer": {
+        "min": "0",
+        "max": "-0"
+      }
+    },
+    {
+      "id": "zeros",
+      "type": "number",
+      "prompt": {
+        "text": "Say one."
+      },
+      "answer": {
+        "min": "1.50",
+        "max": "1.5"
+      }
+    },
+    {
+      "id": "negative",
+      "type": "number",
+      "prompt": {
+        "text": "Say one."
+      },
+      "answer": {
+        "min": "-2",
+        "max": "-1.999"
+      }
+    },
+    {
+      "id": "long",
+      "type": "number",
+      "prompt": {
+        "text": "Say one."
+      },
+      "answer": {
+        "min": "-999999999999999999999999999999999999999",
+        "max": "9999999999999999999999999999999999999999"
+      }
+    },
+    {
+      "id": "fine",
+      "type": "number",
+      "prompt": {
+        "text": "Say one."
+      },
+      "answer": {
+        "min": "0.10000000000000000000000000000000000001",
+        "max": "0.10000000000000000000000000000000000002"
+      }
+    },
+    {
+      "id": "integers",
+      "type": "number",
+      "prompt": {
+        "text": "Say one."
+      },
+      "answer": {
+        "min": "9007199254740992",
+        "max": "9007199254740993"
+      }
+    }
+  ]
+}

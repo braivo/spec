@@ -1,0 +1,11 @@
+{
+  "formatVersion": "0.1",
+  "id": "dadb9d3d-b5bb-4c4e-b58d-6de3e5de4f9e",
+  "title": "Teoria di guida: precedenza",
+  "description": "Domande vero/falso di esempio sulla precedenza. Non sono domande d'esame.",
+  "language": "it",
+  "license": "CC0-1.0",
+  "assets": {
+    "assets/precedenza.png": "image/png"
+  }
+}

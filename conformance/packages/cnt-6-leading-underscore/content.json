@@ -1,0 +1,11 @@
+{
+  "materials": [
+    {
+      "id": "_a",
+      "body": {
+        "text": "A material."
+      }
+    }
+  ],
+  "activities": []
+}

@@ -1,0 +1,116 @@
+---
+import { EXAMPLES_PATH, SPEC_PATH } from "../../lib/site";
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <p class="status"><i aria-hidden="true"></i>Open specification · Early draft</p>
+  <h1 id="hero-title">Learning content <br />without boundaries.</h1>
+  <div class="aside">
+    <p class="lede">
+      An open, extensible format for exchanging learning content between applications.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href={SPEC_PATH}>Read the specification</a>
+      <a class="btn btn-secondary" href={EXAMPLES_PATH}>Explore an example</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 28px 24px;
+    align-items: end;
+    padding: 80px 0 56px;
+  }
+  .status {
+    grid-column: 1 / -1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px 6px 10px;
+    border: 1px solid var(--color-fd-border);
+    border-radius: 999px;
+    background: var(--color-fd-card);
+    color: var(--color-fd-muted-foreground);
+    font-size: 14px;
+    line-height: 1.2;
+  }
+  .status i {
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--color-fd-primary);
+  }
+  h1 {
+    grid-column: 1 / 8;
+    font-size: 68px;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+  .aside {
+    grid-column: 8 / 13;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 6px;
+  }
+  .lede {
+    max-width: 26em;
+    color: var(--color-fd-muted-foreground);
+    font-size: 19px;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @container (max-width: 1060px) {
+    .hero {
+      padding: 64px 0 44px;
+    }
+    h1 {
+      grid-column: 1 / -1;
+      font-size: 60px;
+    }
+    .aside {
+      grid-column: 1 / 10;
+    }
+  }
+  @container (max-width: 760px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 18px;
+      padding: 32px 0 28px;
+    }
+    h1 {
+      /* Keeps "without boundaries." on one line down to 320px. */
+      font-size: clamp(30px, calc((100cqi - 40px) / 9.3), 44px);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+    .aside {
+      grid-column: 1 / -1;
+      gap: 22px;
+      padding-bottom: 0;
+    }
+    .lede {
+      font-size: 17px;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .actions .btn {
+      min-height: 48px;
+    }
+  }
+</style>

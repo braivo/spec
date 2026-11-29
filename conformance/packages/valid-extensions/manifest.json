@@ -1,0 +1,26 @@
+{
+  "formatVersion": "0.1",
+  "id": "6f1c2a9e-4b7d-4c3a-8e15-9a2b0c4d5e6f",
+  "title": "Conformance",
+  "language": "en",
+  "extensions": {
+    "https://example.com/a/1": {},
+    "https://a.b/c.d/~e_f-g/42": {
+      "formatVersion": 9,
+      "assets": {
+        "../x": null
+      },
+      "records": {
+        "missing": [
+          1,
+          true,
+          null,
+          "\u0000"
+        ]
+      }
+    },
+    "https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/1": {
+      "deep": {}
+    }
+  }
+}

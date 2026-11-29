@@ -1,0 +1,22 @@
+{
+  "materials": [
+    {
+      "id": "m",
+      "body": {
+        "text": "A material."
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "q",
+      "type": "essay",
+      "prompt": {
+        "text": "Discuss."
+      },
+      "rubric": null,
+      "answers": 1,
+      "options": {}
+    }
+  ]
+}

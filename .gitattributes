@@ -1,0 +1,5 @@
+# Test packages are data: their bytes must survive a checkout.
+/conformance/packages/** -text
+/conformance/generated/** -text
+*.braivo binary
+*.png binary

@@ -1,0 +1,199 @@
+{
+  "materials": [
+    {
+      "id": "m0",
+      "body": {
+        "text": "A material.",
+        "language": "en"
+      }
+    },
+    {
+      "id": "m1",
+      "body": {
+        "text": "A material.",
+        "language": "EN-us"
+      }
+    },
+    {
+      "id": "m2",
+      "body": {
+        "text": "A material.",
+        "language": "zh-Hant-TW"
+      }
+    },
+    {
+      "id": "m3",
+      "body": {
+        "text": "A material.",
+        "language": "de-CH-1901"
+      }
+    },
+    {
+      "id": "m4",
+      "body": {
+        "text": "A material.",
+        "language": "es-419"
+      }
+    },
+    {
+      "id": "m5",
+      "body": {
+        "text": "A material.",
+        "language": "sl-rozaj-biske"
+      }
+    },
+    {
+      "id": "m6",
+      "body": {
+        "text": "A material.",
+        "language": "zh-cmn-Hans-CN"
+      }
+    },
+    {
+      "id": "m7",
+      "body": {
+        "text": "A material.",
+        "language": "zh-yue-abc-def"
+      }
+    },
+    {
+      "id": "m8",
+      "body": {
+        "text": "A material.",
+        "language": "abcd"
+      }
+    },
+    {
+      "id": "m9",
+      "body": {
+        "text": "A material.",
+        "language": "abcdefgh"
+      }
+    },
+    {
+      "id": "m10",
+      "body": {
+        "text": "A material.",
+        "language": "qaa-Qaaa-QM-x-southern"
+      }
+    },
+    {
+      "id": "m11",
+      "body": {
+        "text": "A material.",
+        "language": "x-test"
+      }
+    },
+    {
+      "id": "m12",
+      "body": {
+        "text": "A material.",
+        "language": "X-A-a"
+      }
+    },
+    {
+      "id": "m13",
+      "body": {
+        "text": "A material.",
+        "language": "en-x-a-a"
+      }
+    },
+    {
+      "id": "m14",
+      "body": {
+        "text": "A material.",
+        "language": "de-1901-x-1901"
+      }
+    },
+    {
+      "id": "m15",
+      "body": {
+        "text": "A material.",
+        "language": "en-a-bbb-x-a-ccc"
+      }
+    },
+    {
+      "id": "m16",
+      "body": {
+        "text": "A material.",
+        "language": "en-a-foo-b-foo"
+      }
+    },
+    {
+      "id": "m17",
+      "body": {
+        "text": "A material.",
+        "language": "en-0-ab"
+      }
+    },
+    {
+      "id": "m18",
+      "body": {
+        "text": "A material.",
+        "language": "i-klingon"
+      }
+    },
+    {
+      "id": "m19",
+      "body": {
+        "text": "A material.",
+        "language": "I-KLINGON"
+      }
+    },
+    {
+      "id": "m20",
+      "body": {
+        "text": "A material.",
+        "language": "en-GB-oed"
+      }
+    },
+    {
+      "id": "m21",
+      "body": {
+        "text": "A material.",
+        "language": "sgn-BE-FR"
+      }
+    },
+    {
+      "id": "m22",
+      "body": {
+        "text": "A material.",
+        "language": "art-lojban"
+      }
+    },
+    {
+      "id": "m23",
+      "body": {
+        "text": "A material.",
+        "language": "cel-gaulish"
+      }
+    },
+    {
+      "id": "m24",
+      "body": {
+        "text": "A material.",
+        "language": "zh-min-nan"
+      }
+    },
+    {
+      "id": "m25",
+      "body": {
+        "text": "A material.",
+        "language": "en-x-abcdefgh-abcdefgh-abcdefgh-abcdefgh-abcdefgh-abcdefgh-abcdefgh-abcdefgh-abcdefgh-abcdefgh-abcde"
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "q",
+      "type": "text",
+      "prompt": {
+        "text": "Say yes."
+      },
+      "answers": [
+        "yes"
+      ],
+      "answerLanguage": "zh-Latn-pinyin"
+    }
+  ]
+}

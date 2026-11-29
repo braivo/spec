@@ -1,0 +1,70 @@
+---
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+
+import { COPYRIGHT, LICENSE_URL } from "../lib/site";
+import "../styles.css";
+
+interface Props {
+  /** The page's own title; the site's name alone without one. */
+  title?: string | undefined;
+  description?: string | undefined;
+  /** The page's URL path, for its canonical link. */
+  path?: string;
+}
+
+const { title, description, path } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · Braivo` : "Braivo"}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {description && <meta name="description" content={description} />}
+    {path && <link rel="canonical" href={new URL(path, Astro.site).href} />}
+    {/* Without scripts: hide Fumadocs' dead controls, and keep the header links that its menu holds. */}
+    <noscript>
+      <style>
+        [data-search],
+        [data-search-full],
+        [data-theme-toggle],
+        #nd-nav button,
+        #nd-subnav button,
+        [aria-controls="nd-sidebar"],
+        [data-sidebar-panel],
+        [data-toc-popover] {
+          display: none !important;
+        }
+        /* The links wrap, and the header grows, as when text spacing is increased. */
+        #nd-nav,
+        #nd-nav nav {
+          height: auto !important;
+        }
+        #nd-nav nav {
+          flex-wrap: wrap;
+          min-height: 3.5rem;
+        }
+        #nd-nav ul {
+          display: flex !important;
+          flex-wrap: wrap;
+        }
+        @media (max-width: 639px) {
+          #nd-nav ul {
+            gap: 0;
+            padding-inline: 8px;
+          }
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <slot />
+    <slot name="footer">
+      <footer class="mt-auto border-t border-fd-border px-4 py-4 text-center text-sm text-fd-muted-foreground">
+        <a class="underline underline-offset-4 hover:text-fd-foreground" href={LICENSE_URL}>{COPYRIGHT}</a>
+      </footer>
+    </slot>
+  </body>
+</html>

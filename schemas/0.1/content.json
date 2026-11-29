@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://braivo.org/schema/0.1/content.json",
+  "title": "Braivo Learning Format 0.1: content.json",
+  "type": "object",
+  "required": ["materials", "activities"],
+  "additionalProperties": false,
+  "properties": {
+    "materials": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/material" }
+    },
+    "activities": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/activity" }
+    }
+  },
+  "anyOf": [
+    { "properties": { "materials": { "minItems": 1 } } },
+    { "properties": { "activities": { "minItems": 1 } } }
+  ],
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}(?![\\s\\S])" },
+    "languageTag": {
+      "type": "string",
+      "maxLength": 100,
+      "pattern": "^[A-Za-z0-9]{1,8}(-[A-Za-z0-9]{1,8})*(?![\\s\\S])"
+    },
+    "text": {
+      "type": "object",
+      "required": ["text"],
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "not": { "pattern": "[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]" }
+        },
+        "language": { "$ref": "#/$defs/languageTag" }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "not": { "pattern": "[\\u0000-\\u001F\\u007F-\\u009F]" }
+      }
+    },
+    "attachments": { "type": "array", "items": { "$ref": "#/$defs/attachment" } },
+    "attachment": {
+      "type": "object",
+      "required": ["asset"],
+      "additionalProperties": false,
+      "properties": {
+        "asset": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^assets(/[a-z0-9]([a-z0-9._-]{0,62}[a-z0-9_-])?){1,7}(?![\\s\\S])",
+          "allOf": [{ "pattern": "\\.(png|jpg|mp3)(?![\\s\\S])" }]
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 1000,
+          "not": { "pattern": "[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]" }
+        },
+        "transcript": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000,
+          "not": { "pattern": "[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F-\\u009F]" }
+        },
+        "language": { "$ref": "#/$defs/languageTag" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": ["asset"],
+            "properties": { "asset": { "pattern": "\\.(png|jpg)(?![\\s\\S])" } }
+          },
+          "then": { "required": ["alt"], "not": { "required": ["transcript"] } }
+        },
+        {
+          "if": {
+            "required": ["asset"],
+            "properties": { "asset": { "pattern": "\\.mp3(?![\\s\\S])" } }
+          },
+          "then": { "required": ["transcript"], "not": { "required": ["alt"] } }
+        }
+      ]
+    },
+    "material": {
+      "type": "object",
+      "required": ["id", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "body": { "$ref": "#/$defs/text" },
+        "attachments": { "$ref": "#/$defs/attachments" },
+        "tags": { "$ref": "#/$defs/tags" }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "required": ["id", "type", "prompt"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "type": { "enum": ["choice", "text", "number"] },
+        "prompt": { "$ref": "#/$defs/text" },
+        "explanation": { "$ref": "#/$defs/text" },
+        "materials": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        },
+        "attachments": { "$ref": "#/$defs/attachments" },
+        "tags": { "$ref": "#/$defs/tags" }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "choice" } } },
+          "then": { "$ref": "#/$defs/choice" }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "text" } } },
+          "then": { "$ref": "#/$defs/textAnswer" }
+        },
+        {
+          "if": { "required": ["type"], "properties": { "type": { "const": "number" } } },
+          "then": { "$ref": "#/$defs/number" }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "choice": {
+      "type": "object",
+      "required": ["options", "answer"],
+      "properties": {
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["id", "label"],
+            "additionalProperties": false,
+            "properties": { "id": { "$ref": "#/$defs/id" }, "label": { "$ref": "#/$defs/text" } }
+          }
+        },
+        "answer": { "$ref": "#/$defs/id" }
+      }
+    },
+    "textAnswer": {
+      "type": "object",
+      "required": ["answers"],
+      "properties": {
+        "answers": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "not": { "pattern": "[\\u0000-\\u001F\\u007F-\\u009F]" }
+          }
+        },
+        "answerLanguage": { "$ref": "#/$defs/languageTag" }
+      }
+    },
+    "number": {
+      "type": "object",
+      "required": ["answer"],
+      "properties": {
+        "answer": {
+          "type": "object",
+          "required": ["min", "max"],
+          "additionalProperties": false,
+          "properties": {
+            "min": { "$ref": "#/$defs/decimal" },
+            "max": { "$ref": "#/$defs/decimal" }
+          }
+        }
+      }
+    },
+    "decimal": {
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?(?![\\s\\S])"
+    }
+  }
+}
